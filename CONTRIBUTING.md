@@ -25,3 +25,7 @@ Thanks for your interest in AutoLedger.
 ## Sample Data
 
 All committed sample data should be fictional. Use names such as Demo Coffee, Example Market, Sample Store, or similar placeholders.
+
+## Licensing
+
+Under section 5 of [Apache-2.0](LICENSE), contributions intentionally submitted for inclusion are licensed under Apache-2.0 unless explicitly stated otherwise. Keep third-party notices and identify any separately licensed materials. See the [brand assets notice](docs/operations/brand-assets-notice.md).

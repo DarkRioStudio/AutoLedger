@@ -24,11 +24,11 @@ AutoLedger は Auto+ 製品群の個人支出台帳です。スクリーンシ�
 - **App Store 正式版**：[AutoLedger をダウンロード](https://apps.apple.com/app/id6761892533)
 - **TestFlight ベータ**：[AutoLedger Beta に参加](https://testflight.apple.com/join/T3Wu6ngk)。テスト枠と利用可能なビルドは Apple TestFlight の表示に従います。
 
-## License / Commercial Use
+## ライセンスと商用利用
 
-AutoLedger は source-available の非商用ライセンスで公開されています。学習、個人研究、セキュリティレビュー、貢献のために参照できます。書面による許可なく、商用利用、ホワイトラベル公開、SaaS / ホスト型再配布、または改変版 App を App Store、Google Play、Steam、Microsoft Store、WeChat Mini Programs などの公開マーケットへ公開することはできません。
+ソースコードと技術文書には [Apache-2.0](LICENSE) が適用され、条件に従って改変、再配布、商用利用が可能です。公式サービスの利用権やサブスクリプション特典は含まれません。独自に配布する場合は独自のブランド、アイコン、ストア素材をご用意ください。
 
-Pro / IAP / サブスクリプションのゲートを削除、回避、改ざんして配布することはできません。AutoLedger の名称、アイコン、スクリーンショット、Web サイト素材、App Store 素材、ペイウォール artwork、README 画像はソースコードには含まれません。詳しくは [LICENSE](LICENSE) と [docs/operations/brand-assets-notice.md](docs/operations/brand-assets-notice.md) を参照してください。
+[ブランドと素材の範囲](docs/operations/brand-assets-notice.md)
 
 ## 位置づけ / Why AutoLedger
 
@@ -215,7 +215,3 @@ bash scripts/run_golden_regression.sh
 | v1.6.4 | 1.5.0 by default | Completed | Personal Pro foundation and ASC 1.5.0 closeout baseline: Free / Pro boundaries are frozen; Pro page, restore / manage subscriptions, local email monthly allowance, batch-candidate gate, advanced dedupe gate, C1 Cloudflare Worker, D1/R2/Queue, cloud-candidate API, App-side PDFKit conversion, review terms, visionOS / macOS hotfixes, and final baseline tag are settled |
 | v1.7.0 | 1.6.0 | Released | Live OCR and fallbacks; five-language UI / recognition; `common-api`; server subscriptions; ASC metadata-as-code; Pro search, subscription anomalies, monthly ZIP, advanced rules, smart cleanup, and first hash-only cloud merchant aliases; share cards, hotel journey memories, and privacy-safe release analytics |
 | v1.8.0 | 1.7.0 | Early Execution | Review & Close、永続化された未処理項目、理解しやすい同期状態、月締め；英語 5 市場の形式、ストア、プライバシー、実機 gate を検証 |
-
-## License
-
-Source code is released under a source-available non-commercial license. The code may be used for learning, research, and contributions, but unauthorized commercial use, white-label publishing, marketplace redistribution, hosted services, or distribution after bypassing Pro / IAP / subscription gates is not permitted. The AutoLedger name, app icon, App Store screenshots, marketing materials, and brand assets are not licensed with the source code and are reserved by the author.

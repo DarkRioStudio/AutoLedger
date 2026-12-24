@@ -26,7 +26,7 @@
   <a href="https://getautoledger.app/"><img src="https://img.shields.io/badge/官网-getautoledger.app-orange?logo=safari&logoColor=white" alt="官网" /></a>
   <img src="https://img.shields.io/badge/platform-iOS_17+-blue?logo=apple" alt="Platform" />
   <img src="https://img.shields.io/badge/swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6" />
-  <img src="https://img.shields.io/badge/license-Source_Available-orange" alt="License" />
+  <img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License" />
 </p>
 
 ---
@@ -36,11 +36,11 @@
 - **App Store 正式版**：[下载 AutoLedger](https://apps.apple.com/app/id6761892533)
 - **TestFlight 公测**：[加入 AutoLedger Beta](https://testflight.apple.com/join/T3Wu6ngk)；测试名额与可用构建以 Apple TestFlight 页面显示为准。
 
-## License / Commercial Use
+## 许可证与商用
 
-AutoLedger is source-available for learning, personal research, security review, and contributions. Commercial use, white-label publishing, SaaS / hosted redistribution, or republishing a modified app to App Store, Google Play, Steam, Microsoft Store, WeChat Mini Programs, or other public marketplaces requires prior written permission.
+本项目的源代码和技术文档采用 [Apache-2.0](LICENSE)，允许按许可条件修改、分发和商业使用。官方服务和订阅权益不随代码授予。另行发布时请使用自己的品牌、图标和发行素材。
 
-You may not remove, bypass, or tamper with Pro / IAP / subscription gates and distribute the result. AutoLedger 名称、图标、截图、官网素材、App Store 素材、付费墙 artwork 和 README 图片不随源码授权；详见 [LICENSE](LICENSE) 与 [docs/operations/brand-assets-notice.md](docs/operations/brand-assets-notice.md)。
+[品牌与素材范围](docs/operations/brand-assets-notice.md)
 
 ## 定位 / Why AutoLedger
 
@@ -269,9 +269,3 @@ bash scripts/run_golden_regression.sh
 | v1.7.0 | **1.6.0** | ✅ 已发布 | 实时 OCR 与 fallback；五语 UI / 识别；`common-api`；服务端订阅；ASC metadata-as-code；Pro 搜索、异常订阅、月结 ZIP、高级规则、智能整理与第一版 hash-only 云端商户别名建议；分享图、酒店旅程回忆和隐私安全发布观测 |
 | v1.8.0 | **1.7.0** | ✅ 已可分发 | Review & Close：持久化待处理、可理解同步状态与月结闭环；英语五市场和设备质量缺口继续按证据补齐 |
 | v1.9.0 | **1.8.0** | 🚧 开发中 | 同步状态本地化、多位待处理计数；规则中心、Saved Views 与订阅省钱看板仍为计划候选 |
-
-## License
-
-源码采用 source-available 非商业许可证，详见 [LICENSE](LICENSE)。代码可供学习、研究和贡献参考，但未经书面许可，不允许商业使用、换皮发布、上架修改版 App、SaaS 化、托管服务或绕过 Pro / IAP / 订阅门禁后分发。
-
-AutoLedger 名称、App 图标、App Store 截图、营销素材与品牌素材不随源码授权，相关权利由作者保留。

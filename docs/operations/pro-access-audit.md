@@ -8,7 +8,9 @@
 
 Date: 2026-07-17
 
-This audit records the current Pro entitlement boundary after the source-available and Worker token-claim hardening pass. The goal is to keep local Free / Pro UX intact while making clear that server-cost features require server-side verification.
+The source licensing references below describe the July 2026 snapshot. See [LICENSE](../../LICENSE) for current terms.
+
+This audit records the Pro entitlement boundary after the source-available and Worker token-claim hardening pass. The goal is to keep local Free / Pro UX intact while making clear that server-cost features require server-side verification.
 
 Product language for the current implementation:
 

@@ -26,9 +26,9 @@
 
 ## 라이선스 및 상업적 이용
 
-AutoLedger는 학습, 개인 연구, 보안 검토, 기여를 위해 소스가 공개된 비상업용 라이선스로 제공됩니다. 사전 서면 허가 없이 상업적 이용, 화이트 라벨 배포, SaaS 또는 호스팅 재배포, 수정된 App의 App Store, Google Play, Steam, Microsoft Store, WeChat Mini Program 등 공개 마켓 등록은 허용되지 않습니다.
+소스 코드와 기술 문서에는 [Apache-2.0](LICENSE)이 적용되며 조건에 따라 수정, 재배포 및 상업적 이용이 가능합니다. 공식 서비스 이용 권한과 구독 혜택은 포함되지 않습니다. 독립 배포 시 자체 브랜드, 아이콘과 스토어 자료를 사용하세요.
 
-Pro / IAP / 구독 제한을 제거하거나 우회 또는 변조한 뒤 배포할 수 없습니다. AutoLedger 이름, 아이콘, 스크린샷, 웹사이트 자료, App Store 자료, 결제 화면 artwork, README 이미지는 소스 코드 라이선스에 포함되지 않습니다. 자세한 내용은 [LICENSE](LICENSE)와 [브랜드 자산 안내](docs/operations/brand-assets-notice.md)를 참고하세요.
+[브랜드 및 자산 범위](docs/operations/brand-assets-notice.md)
 
 ## AutoLedger를 사용하는 이유
 
@@ -230,9 +230,3 @@ AutoLedgerRio/
 | v1.6.4 | 1.5.0 기본 유지 | 완료 | Personal Pro 기반, Free / Pro 경계, 전용 수신함 Worker, D1/R2/Queue, 클라우드 후보 API, 출시 마무리 |
 | v1.7.0 | 1.6.0 | 출시됨 | 실시간 OCR, 5개 언어 UI / 인식, `common-api`, 서버 구독, ASC metadata-as-code, Pro 검색 / 구독 이상 / 월말 ZIP / 고급 규칙 / 스마트 정리, hash-only 클라우드 별칭, 공유 카드와 출시 분석 |
 | v1.8.0 | 1.7.0 | Early Execution | 영속 대기 항목, 이해 가능한 동기화 상태, 월말 마감, 영어 5개 시장의 형식 / 스토어 / 개인정보 보호 / 실제 기기 검증 |
-
-## 라이선스
-
-소스 코드는 source-available 비상업용 라이선스로 제공됩니다. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요. 학습, 연구, 기여에는 사용할 수 있지만 승인 없는 상업적 이용, 화이트 라벨 배포, 공개 마켓 재배포, 호스팅 서비스 또는 Pro / IAP / 구독 제한을 우회한 배포는 허용되지 않습니다.
-
-AutoLedger 이름, App 아이콘, App Store 스크린샷, 마케팅 자료와 브랜드 자산은 소스 코드 라이선스에 포함되지 않으며 관련 권리는 저작권자에게 있습니다.

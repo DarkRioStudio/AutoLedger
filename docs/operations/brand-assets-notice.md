@@ -2,10 +2,10 @@
 
 > Document status: Canonical
 > Source-of-truth scope: AutoLedger brand and marketing asset licensing boundary
-> Last verified: 2026-07-28
+> Last verified: 2026-12-24
 > Related license: [../../LICENSE](../../LICENSE)
 
-AutoLedger brand and marketing assets are not licensed with the source code. They may not be used for forks, derivative apps, white-label builds, App Store / Google Play / Steam / Microsoft Store / WeChat Mini Program listings, advertising, or public redistribution without prior written permission.
+The [Apache License 2.0](../../LICENSE) covers project source code and technical documentation, including the tools used to generate screenshots. It permits independent commercial releases. The original visual and promotional assets listed below are separately reserved by darkrio Studio. Replace them when publishing your own distribution unless you have permission or an independent right to use them. References to the origin of the software and reproduction of notices are permitted as described in section 6.
 
 Reserved assets include:
 
@@ -16,7 +16,7 @@ Reserved assets include:
 - Marketing materials, website assets, paywall artwork, and README images.
 - App Preview material and screenshots under `tools/appstore-screenshots/app-preview/`.
 
-Known repository paths:
+Locations that contain or reference reserved assets (only the assets are excluded, not entire directories, scripts or README text):
 
 - `icon.png`
 - `README.md`, `README.en.md`, `README.zh-Hant.md`, `README.ja.md`, `README.ko.md`
@@ -26,4 +26,7 @@ Known repository paths:
 - `tools/appstore-screenshots/app-preview/`
 - `versions/assets/watch-app-icon/`
 
-The source license does not grant rights to use AutoLedger branding or marketplace assets for a fork or derivative app.
+The license grants no credentials, signing identity, official subscription or access to hosted services. Independent builds can use their own services and identifiers.
+
+Earlier MIT and source-available revisions retain their original terms. The change applies from the Apache-2.0 revision forward.
+

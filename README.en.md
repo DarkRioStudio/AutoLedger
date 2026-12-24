@@ -9,11 +9,11 @@ AutoLedger is a private, local-first personal expense ledger with automated impo
 - **App Store release**: [Download AutoLedger](https://apps.apple.com/app/id6761892533)
 - **TestFlight beta**: [Join the AutoLedger beta](https://testflight.apple.com/join/T3Wu6ngk). Test availability and build access are controlled by Apple TestFlight.
 
-## License / Commercial Use
+## License and commercial use
 
-AutoLedger is source-available for learning, personal research, security review, and contributions. Commercial use, white-label publishing, SaaS / hosted redistribution, or republishing a modified app to App Store, Google Play, Steam, Microsoft Store, WeChat Mini Programs, or other public marketplaces requires prior written permission.
+The source code and technical documentation are licensed under [Apache-2.0](LICENSE). Commercial use, modification and redistribution are permitted under its terms. Access to official services and subscription benefits is separate. Use your own branding, icons and store assets for independent releases.
 
-You may not remove, bypass, or tamper with Pro / IAP / subscription gates and distribute the result. The AutoLedger name, icon, screenshots, website assets, App Store materials, paywall artwork, and README images are not licensed with the source code. See [LICENSE](LICENSE) and [docs/operations/brand-assets-notice.md](docs/operations/brand-assets-notice.md).
+[Brand and asset scope](docs/operations/brand-assets-notice.md)
 
 ## Why AutoLedger
 
@@ -239,9 +239,3 @@ Current repository status:
 | v1.6.4 | 1.5.0 by default | Completed | Personal Pro foundations and ASC 1.5.0 closeout baseline: Free / Pro boundaries are frozen; the Pro page, restore / manage subscriptions, local email monthly allowance, batch-candidate gate, advanced dedupe gate, C1 Cloudflare Worker, D1/R2/Queue, cloud-candidate API, App-side PDFKit conversion, review terms, visionOS / macOS hotfixes, and final baseline tag are settled |
 | v1.7.0 | 1.6.0 | Released | Live OCR and fallbacks; five-language UI / recognition; `common-api`; server subscriptions; ASC metadata-as-code; Pro search, anomaly detection, monthly ZIP, advanced rules, smart cleanup, and first hash-only cloud merchant aliases; share cards, hotel journey memories, and privacy-safe release analytics |
 | v1.8.0 | 1.7.0 | Early Execution | Review & Close: persistent pending work, understandable sync state, month close, and format / store / privacy / device admission for five English-speaking markets |
-
-## License
-
-Source code is released under a source-available non-commercial license. See [LICENSE](LICENSE). Code may be used for learning, research, and contributions, but unauthorized commercial use, white-label publishing, marketplace redistribution, hosted services, or distribution after bypassing Pro / IAP / subscription gates is not permitted.
-
-The AutoLedger name, app icon, App Store screenshots, marketing materials, and brand assets are not licensed with the source code and are reserved by the author.

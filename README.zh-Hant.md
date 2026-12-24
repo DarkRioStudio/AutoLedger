@@ -24,11 +24,11 @@ AutoLedger 是 Auto+ 產品矩陣中的隱私優先、本機優先個人帳本�
 - **App Store 正式版**：[下載 AutoLedger](https://apps.apple.com/app/id6761892533)
 - **TestFlight 公測**：[加入 AutoLedger Beta](https://testflight.apple.com/join/T3Wu6ngk)；測試名額與可用版本以 Apple TestFlight 頁面顯示為準。
 
-## License / Commercial Use
+## 授權與商業使用
 
-AutoLedger 採用 source-available 非商業授權，可供學習、個人研究、安全審查與貢獻參考。未經書面許可，不允許商業使用、換皮發布、SaaS / 托管服務、再分發，或將修改版 App 上架到 App Store、Google Play、Steam、Microsoft Store、微信小程式或其他公開應用市場。
+本專案的原始碼與技術文件採用 [Apache-2.0](LICENSE)，允許依授權條款修改、散布及商業使用。官方服務與訂閱權益不隨程式碼授予。獨立發行時請使用自己的品牌、圖示及商店素材。
 
-不得移除、繞過或篡改 Pro / IAP / 訂閱門禁後分發。AutoLedger 名稱、圖示、截圖、官網素材、App Store 素材、付費牆 artwork 和 README 圖片不隨源碼授權；詳見 [LICENSE](LICENSE) 與 [docs/operations/brand-assets-notice.md](docs/operations/brand-assets-notice.md)。
+[品牌與素材範圍](docs/operations/brand-assets-notice.md)
 
 ## 定位 / Why AutoLedger
 
@@ -215,7 +215,3 @@ bash scripts/run_golden_regression.sh
 | v1.6.4 | 1.5.0 預設沿用 | 已完成 | Personal Pro 訂閱基礎和 ASC 1.5.0 收口基線：Free / Pro 邊界已凍結；Pro 頁面、恢復購買 / 管理訂閱、本地郵箱月度免費額度、候選批次 gate、高級去重 gate、C1 Cloudflare Worker、D1/R2/Queue、雲端候選 API、App 雲端候選下載與 PDFKit 轉換入口、審核條款、visionOS / macOS 熱修和最終基線 tag 已收口 |
 | v1.7.0 | 1.6.0 | 已發布 | 即時 OCR 與 fallback；五語 UI / 識別；`common-api`；服務端訂閱；ASC metadata-as-code；Pro 搜尋、訂閱異常、月結 ZIP、進階規則、智能整理和第一版 hash-only 雲端商戶別名；分享圖、酒店旅程回憶與隱私安全發布觀測 |
 | v1.8.0 | 1.7.0 | Early Execution | Review & Close：持久化待處理、易懂同步狀態、月結閉環；完成英語五市場的格式、商店、隱私與真機准入 |
-
-## License
-
-原始碼採用 source-available 非商業授權。程式碼可供學習、研究和貢獻參考，但未經書面許可，不允許商業使用、換皮發布、上架修改版 App、SaaS 化、托管服務或繞過 Pro / IAP / 訂閱門禁後分發。AutoLedger 名稱、App 圖示、App Store 截圖、行銷素材與品牌素材不隨源碼授權，相關權利由作者保留。
