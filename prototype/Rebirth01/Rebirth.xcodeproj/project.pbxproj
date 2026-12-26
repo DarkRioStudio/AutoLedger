@@ -1,0 +1,591 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3311313E4929F4D4B8CCF0EB /* Ledger.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E5E5E9C4B4F28D4CB027F7 /* Ledger.swift */; };
+		3B2AA047A325DDA042E91D74 /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 383993341CA589A22720E712 /* Home.swift */; };
+		4109BCB149F6C43DDEFB112A /* RecognitionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0558789BE35B21A5218BA045 /* RecognitionTests.swift */; };
+		42076EF584504F6666258C3E /* coffee.png in Resources */ = {isa = PBXBuildFile; fileRef = 1C8E6F51C1850F4AA8CB467A /* coffee.png */; };
+		44C7BC035AA9414C7486F60F /* RebirthApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FB34EDFCB12F81F1A8B7483 /* RebirthApp.swift */; };
+		5CD54B9B77CCEBF0D2CF241B /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14E3400941D04BF0CA407C60 /* Review.swift */; };
+		714896E55CB340D5B9F0461B /* AutoLedgerCore in Frameworks */ = {isa = PBXBuildFile; productRef = 05C456EB3CA9C65237124505 /* AutoLedgerCore */; };
+		7325715AA7A4545D947ACA8F /* Import.swift in Sources */ = {isa = PBXBuildFile; fileRef = F82507734CB9255509709FB4 /* Import.swift */; };
+		7ED2CDAE2BFA745059FD038C /* folio.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 81B9C72AD0E586FFD62804E1 /* folio.pdf */; };
+		89EFD18CD76B703ED9655CE5 /* LedgerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5042A4F5B5D6B63F85AE9AB2 /* LedgerTests.swift */; };
+		A4E4BB18300744CF0C16B19B /* Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E1D707A0D9A6AC880BC7342 /* Appearance.swift */; };
+		A691C396397E0E1E15DF6C1D /* OCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C70BF94A4B5571D791B8508 /* OCRService.swift */; };
+		A9E0E38082F5D858814813F0 /* payment.png in Resources */ = {isa = PBXBuildFile; fileRef = 95A5BF05B5DC68A849712EC8 /* payment.png */; };
+		B313EE89CC4A2CC7C1BFD2B5 /* Archive.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFBAF86BBF828094D4243F98 /* Archive.swift */; };
+		CBDC7898B677D1492132E462 /* Recognition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D5C08B5A27BB38D174F6AB6 /* Recognition.swift */; };
+		D046694AC0628843A98F8722 /* ArchiveExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E6A00EFFAA54BD415CD2D71 /* ArchiveExport.swift */; };
+		D63FBE9EF0EE569A7CA4490C /* Artwork.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4AD5F88F1883DA9715F499CE /* Artwork.xcassets */; };
+		D65F16782D491C3EA1D8A1B7 /* ArchiveExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AD873E3BA11E5D83E82467A /* ArchiveExportTests.swift */; };
+		E11B52E7EC6C5DF8079A28EB /* SourcesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4720362FD0F787985C56ED51 /* SourcesView.swift */; };
+		E57F6C256D6EECB7371DB005 /* ReceiptParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C484768F67082C478036FF5 /* ReceiptParser.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DA4107F733126735A31FE4C5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 71F1154EBE34FC764B7AF064 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 699B3DD30DC3F78390ED275E;
+			remoteInfo = Rebirth;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0558789BE35B21A5218BA045 /* RecognitionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecognitionTests.swift; sourceTree = "<group>"; };
+		0FB34EDFCB12F81F1A8B7483 /* RebirthApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RebirthApp.swift; sourceTree = "<group>"; };
+		14E3400941D04BF0CA407C60 /* Review.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Review.swift; sourceTree = "<group>"; };
+		1C8E6F51C1850F4AA8CB467A /* coffee.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = coffee.png; sourceTree = "<group>"; };
+		1D5C08B5A27BB38D174F6AB6 /* Recognition.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Recognition.swift; sourceTree = "<group>"; };
+		1E6A00EFFAA54BD415CD2D71 /* ArchiveExport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ArchiveExport.swift; sourceTree = "<group>"; };
+		383993341CA589A22720E712 /* Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
+		3EBDF356C1546275490B581A /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		4720362FD0F787985C56ED51 /* SourcesView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SourcesView.swift; sourceTree = "<group>"; };
+		4AD5F88F1883DA9715F499CE /* Artwork.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Artwork.xcassets; sourceTree = "<group>"; };
+		4AD873E3BA11E5D83E82467A /* ArchiveExportTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ArchiveExportTests.swift; sourceTree = "<group>"; };
+		4C82CAC98B14EE0FA56FD23C /* RebirthTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RebirthTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5042A4F5B5D6B63F85AE9AB2 /* LedgerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LedgerTests.swift; sourceTree = "<group>"; };
+		63BB92BB8066DEBCB448F824 /* Rebirth.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Rebirth.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6C484768F67082C478036FF5 /* ReceiptParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReceiptParser.swift; sourceTree = "<group>"; };
+		6E1D707A0D9A6AC880BC7342 /* Appearance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Appearance.swift; sourceTree = "<group>"; };
+		81B9C72AD0E586FFD62804E1 /* folio.pdf */ = {isa = PBXFileReference; includeInIndex = 1; path = folio.pdf; sourceTree = "<group>"; };
+		8C70BF94A4B5571D791B8508 /* OCRService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OCRService.swift; sourceTree = "<group>"; };
+		8F09323EF9B31B733BC5C3E0 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		95A5BF05B5DC68A849712EC8 /* payment.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = payment.png; sourceTree = "<group>"; };
+		C7E5E5E9C4B4F28D4CB027F7 /* Ledger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Ledger.swift; sourceTree = "<group>"; };
+		F82507734CB9255509709FB4 /* Import.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Import.swift; sourceTree = "<group>"; };
+		FFBAF86BBF828094D4243F98 /* Archive.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Archive.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		34F4166AEA71D227BEF1DEC7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		55DD99E8CA477C0548E6E0E4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				714896E55CB340D5B9F0461B /* AutoLedgerCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		08DC0C3F79CC5CA21E0552DC /* Existing services */ = {
+			isa = PBXGroup;
+			children = (
+				6C484768F67082C478036FF5 /* ReceiptParser.swift */,
+				8C70BF94A4B5571D791B8508 /* OCRService.swift */,
+			);
+			name = "Existing services";
+			path = ../../AutoLedger/AutoLedger/Domain/Services;
+			sourceTree = "<group>";
+		};
+		3C6680F87E0D146A6C650251 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4FACC10576EAFEC66617A034 /* iOS */,
+				796F6C820AF6EB9637D9FD48 /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		4FACC10576EAFEC66617A034 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				8F09323EF9B31B733BC5C3E0 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		53EA56322B1DEEBE4869663B = {
+			isa = PBXGroup;
+			children = (
+				88437BC35FE990A3C522EEB0 /* Products */,
+				3C6680F87E0D146A6C650251 /* Frameworks */,
+				08DC0C3F79CC5CA21E0552DC /* Existing services */,
+				A1FD72EB8027B2600122A9AC /* Sources */,
+				5415FE35E5555BB41DC9769D /* Tests */,
+				943E66943906F3605A0A047C /* Samples */,
+				4AD5F88F1883DA9715F499CE /* Artwork.xcassets */,
+			);
+			sourceTree = "<group>";
+		};
+		5415FE35E5555BB41DC9769D /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				5042A4F5B5D6B63F85AE9AB2 /* LedgerTests.swift */,
+				0558789BE35B21A5218BA045 /* RecognitionTests.swift */,
+				4AD873E3BA11E5D83E82467A /* ArchiveExportTests.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		796F6C820AF6EB9637D9FD48 /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				3EBDF356C1546275490B581A /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		88437BC35FE990A3C522EEB0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				63BB92BB8066DEBCB448F824 /* Rebirth.app */,
+				4C82CAC98B14EE0FA56FD23C /* RebirthTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		943E66943906F3605A0A047C /* Samples */ = {
+			isa = PBXGroup;
+			children = (
+				95A5BF05B5DC68A849712EC8 /* payment.png */,
+				81B9C72AD0E586FFD62804E1 /* folio.pdf */,
+				1C8E6F51C1850F4AA8CB467A /* coffee.png */,
+			);
+			name = Samples;
+			path = Samples;
+			sourceTree = "<group>";
+		};
+		A1FD72EB8027B2600122A9AC /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				0FB34EDFCB12F81F1A8B7483 /* RebirthApp.swift */,
+				C7E5E5E9C4B4F28D4CB027F7 /* Ledger.swift */,
+				F82507734CB9255509709FB4 /* Import.swift */,
+				1D5C08B5A27BB38D174F6AB6 /* Recognition.swift */,
+				1E6A00EFFAA54BD415CD2D71 /* ArchiveExport.swift */,
+				6E1D707A0D9A6AC880BC7342 /* Appearance.swift */,
+				383993341CA589A22720E712 /* Home.swift */,
+				14E3400941D04BF0CA407C60 /* Review.swift */,
+				4720362FD0F787985C56ED51 /* SourcesView.swift */,
+				FFBAF86BBF828094D4243F98 /* Archive.swift */,
+			);
+			name = Sources;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		699B3DD30DC3F78390ED275E /* Rebirth */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6D30A07865A7F560A51D069D /* Build configuration list for PBXNativeTarget "Rebirth" */;
+			buildPhases = (
+				4681CD6D7778906F87CAF474 /* Sources */,
+				55DD99E8CA477C0548E6E0E4 /* Frameworks */,
+				3BDF2BE20D57A64102E8EDD9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Rebirth;
+			packageProductDependencies = (
+				05C456EB3CA9C65237124505 /* AutoLedgerCore */,
+			);
+			productName = Rebirth;
+			productReference = 63BB92BB8066DEBCB448F824 /* Rebirth.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A67883BFC9DDAA4D4CFA0274 /* RebirthTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3BEB685B6E4003DBF78BA777 /* Build configuration list for PBXNativeTarget "RebirthTests" */;
+			buildPhases = (
+				D532601B23F61DAA499ADCFE /* Sources */,
+				34F4166AEA71D227BEF1DEC7 /* Frameworks */,
+				85D43B40AB436BCF0F1A6E43 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				75591202F5A7891A3F57A71D /* PBXTargetDependency */,
+			);
+			name = RebirthTests;
+			productName = RebirthTests;
+			productReference = 4C82CAC98B14EE0FA56FD23C /* RebirthTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		71F1154EBE34FC764B7AF064 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 9A802592A11C17294B52CF3F /* Build configuration list for PBXProject "Rebirth" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 53EA56322B1DEEBE4869663B;
+			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				58ADE980FDD02B8C4C2127AF /* XCLocalSwiftPackageReference "AutoLedgerCore" */,
+			);
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 88437BC35FE990A3C522EEB0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				699B3DD30DC3F78390ED275E /* Rebirth */,
+				A67883BFC9DDAA4D4CFA0274 /* RebirthTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3BDF2BE20D57A64102E8EDD9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A9E0E38082F5D858814813F0 /* payment.png in Resources */,
+				7ED2CDAE2BFA745059FD038C /* folio.pdf in Resources */,
+				42076EF584504F6666258C3E /* coffee.png in Resources */,
+				D63FBE9EF0EE569A7CA4490C /* Artwork.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		85D43B40AB436BCF0F1A6E43 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4681CD6D7778906F87CAF474 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E57F6C256D6EECB7371DB005 /* ReceiptParser.swift in Sources */,
+				A691C396397E0E1E15DF6C1D /* OCRService.swift in Sources */,
+				44C7BC035AA9414C7486F60F /* RebirthApp.swift in Sources */,
+				3311313E4929F4D4B8CCF0EB /* Ledger.swift in Sources */,
+				7325715AA7A4545D947ACA8F /* Import.swift in Sources */,
+				CBDC7898B677D1492132E462 /* Recognition.swift in Sources */,
+				D046694AC0628843A98F8722 /* ArchiveExport.swift in Sources */,
+				A4E4BB18300744CF0C16B19B /* Appearance.swift in Sources */,
+				3B2AA047A325DDA042E91D74 /* Home.swift in Sources */,
+				5CD54B9B77CCEBF0D2CF241B /* Review.swift in Sources */,
+				E11B52E7EC6C5DF8079A28EB /* SourcesView.swift in Sources */,
+				B313EE89CC4A2CC7C1BFD2B5 /* Archive.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D532601B23F61DAA499ADCFE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				89EFD18CD76B703ED9655CE5 /* LedgerTests.swift in Sources */,
+				4109BCB149F6C43DDEFB112A /* RecognitionTests.swift in Sources */,
+				D65F16782D491C3EA1D8A1B7 /* ArchiveExportTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		75591202F5A7891A3F57A71D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Rebirth;
+			target = 699B3DD30DC3F78390ED275E /* Rebirth */;
+			targetProxy = DA4107F733126735A31FE4C5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4D9CDB8BE1F92B9280A2E7BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					XCTest,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = studio.darkrio.AutoLedger.RebirthTests01;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rebirth.app/Contents/MacOS/Rebirth";
+			};
+			name = Release;
+		};
+		836FEA6FAD73A648E4C93960 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8B50830CB3B6C54E301B8982 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "AutoLedger Lab";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				"INFOPLIST_KEY_NSPrincipalClass[sdk=macosx*]" = NSApplication;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = studio.darkrio.AutoLedger.Rebirth01;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D18058FA098A205E6A96946F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					XCTest,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = studio.darkrio.AutoLedger.RebirthTests01;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rebirth.app/Contents/MacOS/Rebirth";
+			};
+			name = Debug;
+		};
+		E489B529B881436E1B0AF60A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "AutoLedger Lab";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				"INFOPLIST_KEY_NSPrincipalClass[sdk=macosx*]" = NSApplication;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = studio.darkrio.AutoLedger.Rebirth01;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		EECD93B5A367279130D2DEB8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3BEB685B6E4003DBF78BA777 /* Build configuration list for PBXNativeTarget "RebirthTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D9CDB8BE1F92B9280A2E7BC /* Release */,
+				D18058FA098A205E6A96946F /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6D30A07865A7F560A51D069D /* Build configuration list for PBXNativeTarget "Rebirth" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E489B529B881436E1B0AF60A /* Release */,
+				8B50830CB3B6C54E301B8982 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9A802592A11C17294B52CF3F /* Build configuration list for PBXProject "Rebirth" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EECD93B5A367279130D2DEB8 /* Debug */,
+				836FEA6FAD73A648E4C93960 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		58ADE980FDD02B8C4C2127AF /* XCLocalSwiftPackageReference "AutoLedgerCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../AutoLedger/AutoLedgerCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		05C456EB3CA9C65237124505 /* AutoLedgerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 58ADE980FDD02B8C4C2127AF /* XCLocalSwiftPackageReference "AutoLedgerCore" */;
+			productName = AutoLedgerCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 71F1154EBE34FC764B7AF064 /* Project object */;
+}
