@@ -63,7 +63,7 @@ public struct MonthlySnapshot: Sendable {
     public let categoryBreakdown: [CategoryMetric]
     public let monthlyTrend: [MonthlyTrendMetric]
 
-    public var topMerchant: String { topMerchants.first ?? "暂无" }
+    public var topMerchant: String { topMerchants.first ?? "—" }
     public var topMerchantMetric: MerchantMetric? { topMerchantMetrics.first }
 
     public init(

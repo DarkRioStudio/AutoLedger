@@ -152,10 +152,46 @@ struct QuickLedgerIntent: AppIntent {
             contextText: text
         )
 
-        let existing = (try? store.loadTransactions()) ?? []
+        let ledgerID = UserDefaults.standard.string(forKey: "defaultWriteLedgerID") ?? TodaySpendingSummary.defaultLedgerID
+        guard let profiles = try? store.loadLedgerProfiles(includeArchived: false) else {
+            return .result(value: String(localized: "quick_ledger.database_failed"))
+        }
+        let profile = profiles.first { $0.id == ledgerID }
+        let defaultCode = await ExpenseCurrencyPreference.currentCode
+        let code = profile?.currency?.uppercased() ?? defaultCode
+        // An unconverted foreign amount must never be posted as the ledger currency.
+        guard ReceiptAmountReviewPolicy.canPostWithoutConversion(receipt, rawText: text, ledgerCurrency: code),
+              profile != nil || ledgerID == TodaySpendingSummary.defaultLedgerID else {
+            return .result(value: String(localized: "quick_ledger.review_in_app"))
+        }
+        let multiple = await ruleParser.detectMultipleReceipts(text: text)
+        let confidence = ocrResult.minimumAmountConfidence
+        let corroborated = !multiple && (0.5..<0.75).contains(confidence)
+            && OCRService.corroboratesShortcutAmount(receipt.amount, in: imageData)
+        if ReceiptAmountReviewPolicy.requiresConfirmation(
+            for: receipt, rawText: text, minimumConfidence: confidence,
+            multipleReceipts: multiple, corroborated: corroborated
+        ) {
+            let prompt = String(format: String(localized: "quick_ledger.review_format"), receipt.merchant, code, receipt.amount)
+            let dialog = IntentDialog(stringLiteral: prompt)
+            if #available(iOS 18, *) {
+                try await requestConfirmation(actionName: .continue, dialog: dialog)
+            } else {
+                try await requestConfirmation(result: .result(dialog: dialog))
+            }
+        }
+
+        // Confirmation can suspend for a long time. Read duplicates only after it returns.
+        try Task.checkCancellation()
+        guard let transactions = try? store.loadTransactions() else {
+            return .result(value: String(localized: "quick_ledger.database_failed"))
+        }
+        let existing = ImportDuplicateDetector.candidates(
+            transactions, ledgerID: ledgerID, currencyCode: code, ledgerCurrency: code
+        )
         let isDuplicate = existing.contains {
             $0.merchant == receipt.merchant &&
-            abs($0.amount - receipt.amount) < 0.01 &&
+            abs(($0.originalAmount ?? $0.amount) - receipt.amount) < 0.005 &&
             abs($0.occurredAt.timeIntervalSince(receipt.occurredAt)) < 60
         }
 
@@ -176,9 +212,7 @@ struct QuickLedgerIntent: AppIntent {
                 : String(localized: "quick_ledger.duplicate.reason.fields")
             let msg = String(
                 format: String(localized: "quick_ledger.duplicate_format"),
-                receipt.merchant,
-                receipt.amount,
-                reason
+                receipt.merchant, code, receipt.amount, reason
             )
             writeDebugEvent(stage: .duplicateSkipped, source: source, rawText: text, receipt: receipt, summary: msg, llmTrace: result.llmTrace)
             return .result(value: msg)
@@ -190,7 +224,9 @@ struct QuickLedgerIntent: AppIntent {
             occurredAt: receipt.occurredAt,
             category: receipt.suggestedCategory,
             source: receipt.source,
-            note: String(localized: "quick_ledger.note")
+            note: String(localized: "quick_ledger.note"),
+            ledgerID: ledgerID,
+            ledgerCurrencyCode: code
         )
 
         do {
@@ -212,14 +248,13 @@ struct QuickLedgerIntent: AppIntent {
         await NotificationService.shared.scheduleQuickLedgerSuccessNotification(
             merchant: receipt.merchant,
             amount: receipt.amount,
-            currencyCode: receipt.currencyCode,
+            currencyCode: code,
             transactionID: transaction.id
         )
 
         var msg = String(
             format: String(localized: "quick_ledger.saved_format"),
-            receipt.merchant,
-            receipt.amount
+            receipt.merchant, code, receipt.amount
         )
         if let diagnostics = receipt.parseDiagnostics,
            diagnostics.isMultiItemReceipt,

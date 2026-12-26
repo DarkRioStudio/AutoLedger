@@ -5,9 +5,9 @@
 "share.error.ocr_failed_format" = "OCR 실패: %@";
 "share.error.recognition_failed" = "인식에 실패했습니다. AutoLedger를 열고 수동으로 가져옵니다.";
 "share.error.database_failed" = "데이터베이스를 열 수 없습니다.";
-"share.duplicate_format" = "%@ ¥%.2f이 이미 존재합니다.";
+"share.duplicate_format" = "%@ %@ %.2f이 이미 존재합니다.";
 "share.note" = "공유 확장에서 가져옴";
-"share.saved_format" = "저장됨: %@ ¥%.2f";
+"share.saved_format" = "저장됨: %@ %@ %.2f";
 "share.multi_receipt_warning" = "이미지에는 여러 개의 청구서가 포함될 수 있습니다. 하나만 인식되었습니다. 별도의 스크린샷을 가져오는 것을 고려해 보세요.";
 "share.error.persistence_failed" = "저장하지 못했습니다. AutoLedger를 열어 확인하세요.";
 "share.debug.parse_failed" = "공유 확장 구문 분석에 실패했습니다.";
@@ -18,3 +18,8 @@
 "share.hotel_folio.error.read_failed" = "PDF을 읽지 못했습니다.";
 "share.hotel_folio.error.cannot_open_pdf" = "PDF 파일을 열 수 없습니다.";
 "share.hotel_folio.error.empty_text" = "PDF에서 인식 가능한 텍스트가 추출되지 않았습니다.";
+
+"share.review_format" = "%@ · %@ %.2f\n원본에서 결제 금액을 확인하세요. 수정하려면 취소하고 앱에서 가져오세요.";
+"share.cancel" = "취소";
+"share.confirm" = "금액 확인 후 저장";
+"share.review_in_app" = "저장하지 않았습니다. 앱에서 원본, 금액, 통화를 확인하세요.";

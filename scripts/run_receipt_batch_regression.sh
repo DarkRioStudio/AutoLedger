@@ -45,7 +45,7 @@ if [[ -n "$REPORT" ]]; then
     "$CORE/Models/LedgerInterpretationModels.swift" \
     "$CORE/Services/LedgerTextInterpreterCore.swift" \
     "$ROOT/tools/receipt_ocr/batch_report.swift" 2>/dev/null || \
-  swiftc \
+  swiftc -parse-as-library \
     -o "$TMP_REPORT_BIN" \
     "$ROOT/tools/receipt_ocr/batch_report.swift"
   "$TMP_REPORT_BIN" "$OUTPUT" "$REPORT"

@@ -123,10 +123,6 @@ struct InboxView: View {
             .fullScreenCover(isPresented: $isPresentingReceiptScanner) {
                 receiptScannerSheet
             }
-            .sheet(item: pendingReceiptReviewBinding) { draft in
-                ReceiptImportConfirmView(draft: draft)
-                    .environmentObject(store)
-            }
             .task(id: selectedPhoto) {
                 guard let selectedPhoto else {
                     return
@@ -999,7 +995,7 @@ struct InboxView: View {
 
     private func importLiveScannedText(_ text: String) {
         store.prepareForLiveImport()
-        store.importRecognizedText(text, imageSource: .camera, requiresConfirmation: true)
+        store.importRecognizedText(text, imageSource: .camera)
     }
 
     private func importImageData(_ data: Data, imageSource: ImageSource) async {
@@ -1036,7 +1032,7 @@ struct InboxView: View {
                 ocrResult.text,
                 imageSource: imageSource,
                 ocrMinConfidence: ocrResult.minimumWordConfidence,
-                requiresConfirmation: true
+                originalImageData: data
             )
             CommonAPIAnalyticsService.trackImportCompleted(
                 flowType: "receipt_scan",
@@ -1087,17 +1083,6 @@ struct InboxView: View {
             onRecognizedText: importLiveScannedText,
             onFallbackImageData: importImageData,
             onRequestCameraPhoto: requestCameraPhotoFallback
-        )
-    }
-
-    private var pendingReceiptReviewBinding: Binding<ReceiptImportReviewDraft?> {
-        Binding(
-            get: { store.pendingReceiptReview },
-            set: { newValue in
-                if newValue == nil {
-                    store.clearPendingReceiptReview()
-                }
-            }
         )
     }
 
@@ -1196,7 +1181,7 @@ struct InboxView: View {
                 ocrResult.text,
                 imageSource: .clipboard,
                 ocrMinConfidence: ocrResult.minimumWordConfidence,
-                requiresConfirmation: true
+                originalImageData: data
             )
         } catch {
             store.setImportError(error.localizedDescription, imageSource: .clipboard)

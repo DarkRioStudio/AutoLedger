@@ -5,9 +5,9 @@
 "share.error.ocr_failed_format" = "OCR 失敗：%@";
 "share.error.recognition_failed" = "識別失敗，請開啟 App 手動匯入";
 "share.error.database_failed" = "資料庫開啟失敗";
-"share.duplicate_format" = "%@ ¥%.2f 已存在";
+"share.duplicate_format" = "%@ %@ %.2f 已存在";
 "share.note" = "分享匯入";
-"share.saved_format" = "已記好：%@ ¥%.2f";
+"share.saved_format" = "已記好：%@ %@ %.2f";
 "share.multi_receipt_warning" = "\n⚠️ 圖片中可能有多筆帳單，僅識別了一筆，建議單獨截圖後分別匯入";
 "share.error.persistence_failed" = "入帳失敗，請開啟 App 確認";
 "share.debug.parse_failed" = "Share Extension 解析失敗";
@@ -18,3 +18,8 @@
 "share.hotel_folio.error.read_failed" = "讀取 PDF 失敗";
 "share.hotel_folio.error.cannot_open_pdf" = "無法開啟 PDF 檔案";
 "share.hotel_folio.error.empty_text" = "PDF 中未擷取到可識別文字";
+
+"share.review_format" = "%@ · %@ %.2f\n請對照原圖核對實付金額。如需修改，請取消並在 App 中匯入。";
+"share.cancel" = "取消";
+"share.confirm" = "金額正確，儲存";
+"share.review_in_app" = "未入帳。請在 App 中核對原圖、金額和帳本幣別。";

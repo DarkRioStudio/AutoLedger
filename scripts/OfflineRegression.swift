@@ -7316,7 +7316,7 @@ struct OfflineRegression {
                 rawText,
                 preferredSource: .alipay,
                 imageSource: .photoLibrary,
-                requiresConfirmation: true
+                originalImageData: Data([1, 2, 3])
             )
             try await Task.sleep(nanoseconds: 200_000_000)
             reporter.check(reviewLedger.transactions.isEmpty, "LedgerStore holds OCR receipt for confirmation before persisting")
@@ -7326,26 +7326,35 @@ struct OfflineRegression {
             }
             reporter.check(abs(review.receipt.amount - 12.50) < 0.01, "Pending OCR receipt review keeps parsed amount")
             reporter.check(review.receipt.merchant.contains("离线回归咖啡"), "Pending OCR receipt review keeps parsed merchant")
-            reporter.check(
+            reporter.check(review.originalImageData == Data([1, 2, 3]), "Review retains the original image for comparison")
+            let approval = ReceiptAmountApproval(draftID: review.id, amount: 12.05, currencyCode: "CNY")
+            func submit(_ token: ReceiptAmountApproval?, amount: Double = 12.05, code: String = "CNY") -> Bool {
                 reviewLedger.saveReceiptReview(
-                    review,
-                    merchant: review.receipt.merchant,
-                    amount: review.receipt.amount,
-                    currencyCode: review.receipt.currencyCode ?? "CNY",
-                    source: review.receipt.source,
-                    category: review.receipt.suggestedCategory,
-                    occurredAt: review.receipt.occurredAt,
-                    note: review.notePrefix,
-                    conversionQuote: nil
-                ),
-                "LedgerStore saves confirmed OCR receipt review"
-            )
+                    review, approval: token, merchant: review.receipt.merchant,
+                    amount: amount, currencyCode: code, source: review.receipt.source,
+                    category: review.receipt.suggestedCategory, occurredAt: review.receipt.occurredAt,
+                    note: review.notePrefix, conversionQuote: nil
+                )
+            }
+            reporter.check(!submit(nil), "OCR review rejects missing approval")
+            reporter.check(!submit(approval, amount: 12.50), "OCR rejects stale approval after amount change")
+            reporter.check(!submit(approval, code: "USD"), "OCR rejects stale approval after currency change")
+            reporter.check(!submit(.init(draftID: UUID(), amount: 12.05, currencyCode: "CNY")), "OCR rejects approval from another draft")
+            let beforeApproval = try reviewStore.loadTransactions()
+            reporter.check(beforeApproval.isEmpty, "Unconfirmed OCR attempts leave SQLite empty")
+            reporter.check(submit(approval), "LedgerStore saves corrected and confirmed OCR receipt review")
+            reporter.check(!submit(approval), "A consumed OCR draft cannot be used twice")
+            let afterApproval = try reviewStore.loadTransactions()
+            reporter.check(afterApproval.count == 1 && afterApproval.first?.amount == 12.05, "Only the corrected amount reached SQLite")
+            reporter.check(LedgerAmountInputParser.parseReviewed("３８，５０") == 38.50, "Review supports full width and decimal comma")
+            reporter.check(["-12", "3a8", "3 8", "1,234", "0", "1.2.3", "1e3"].allSatisfy {
+                LedgerAmountInputParser.parseReviewed($0) == nil
+            }, "Review rejects ambiguous or malformed amounts without changing their meaning")
             reporter.check(reviewLedger.pendingReceiptReview == nil, "LedgerStore clears pending OCR receipt review after save")
             reporter.check(reviewLedger.transactions.count == 1, "LedgerStore persists confirmed OCR receipt review")
         }
 
-        ledger.importRecognizedText(rawText, preferredSource: .alipay)
-        try await Task.sleep(nanoseconds: 200_000_000)  // 等待 Task 完成
+        await ledger.importAndApproveForRegression(rawText, preferredSource: .alipay)
         reporter.check(ledger.transactions.count == initialCount + 1, "LedgerStore imports unique OCR text")
 
         do {
@@ -7367,10 +7376,8 @@ struct OfflineRegression {
             时间：2026/03/27 09:15
             订单号：SIMILAR-ORDER-002
             """
-            differentAmountLedger.importRecognizedText(firstAmountText, preferredSource: .alipay)
-            try await Task.sleep(nanoseconds: 200_000_000)
-            differentAmountLedger.importRecognizedText(secondAmountText, preferredSource: .alipay)
-            try await Task.sleep(nanoseconds: 200_000_000)
+            await differentAmountLedger.importAndApproveForRegression(firstAmountText, preferredSource: .alipay)
+            await differentAmountLedger.importAndApproveForRegression(secondAmountText, preferredSource: .alipay)
             reporter.check(
                 differentAmountLedger.transactions.count == 2,
                 "LedgerStore does not skip OCR-similar same-merchant receipts when amounts differ"
@@ -7388,8 +7395,7 @@ struct OfflineRegression {
         时间：2026/03/27 10:15
         备注：离线回归别名新账单
         """
-        ledger.importRecognizedText(aliasedNewText, preferredSource: .alipay)
-        try await Task.sleep(nanoseconds: 200_000_000)
+        await ledger.importAndApproveForRegression(aliasedNewText, preferredSource: .alipay)
         reporter.check(
             ledger.transactions.contains { abs($0.amount - 13.50) < 0.01 && $0.merchant == "回归咖啡" },
             "LedgerStore applies merchant aliases before persisting newly imported OCR transactions"
@@ -7414,8 +7420,7 @@ struct OfflineRegression {
             "LedgerStore applies merchant aliases before persisting manual transactions"
         )
 
-        ledger.importRecognizedText(rawText, preferredSource: .alipay)
-        try await Task.sleep(nanoseconds: 200_000_000)
+        await ledger.importAndApproveForRegression(rawText, preferredSource: .alipay)
         reporter.check(ledger.transactions.count == initialCount + 3, "LedgerStore skips duplicate OCR text")
 
         // Jaccard 相似度去重：略微修改的文本应被判定为重复
@@ -7427,15 +7432,13 @@ struct OfflineRegression {
         时间：2026/03/27 09:15
         备注：离线回归测试
         """
-        ledger.importRecognizedText(similarText, preferredSource: .alipay)
-        try await Task.sleep(nanoseconds: 200_000_000)
+        await ledger.importAndApproveForRegression(similarText, preferredSource: .alipay)
         reporter.check(ledger.transactions.count == initialCount + 3, "LedgerStore skips OCR-similar duplicate (Jaccard > 0.8)")
 
         do {
             let legacyStore = try SQLiteTransactionStore(baseDirectoryURL: rootURL, filename: "legacy-debug.sqlite3")
             let legacyLedger = LedgerStore(transactionStore: legacyStore)
-            legacyLedger.importRecognizedText(rawText, preferredSource: .alipay)
-            try await Task.sleep(nanoseconds: 200_000_000)
+            await legacyLedger.importAndApproveForRegression(rawText, preferredSource: .alipay)
             if let importedCoffee = legacyLedger.transactions.first(where: { abs($0.amount - 12.50) < 0.01 }) {
                 try legacyStore.saveDebugEvent(
                     ImportDebugRecord(
@@ -7460,8 +7463,7 @@ struct OfflineRegression {
                 )
 
                 let reloadedLedger = LedgerStore(transactionStore: legacyStore)
-                reloadedLedger.importRecognizedText(rawText, preferredSource: .alipay)
-                try await Task.sleep(nanoseconds: 200_000_000)
+                await reloadedLedger.importAndApproveForRegression(rawText, preferredSource: .alipay)
                 reporter.check(
                     reloadedLedger.transactions.count == 1,
                     "LedgerStore reimports after permanent delete despite legacy debug text"
@@ -7508,8 +7510,7 @@ struct OfflineRegression {
         时间：2026/03/28 12:15
         备注：商户别名学习
         """
-        ledger.importRecognizedText(aliasLearningText, preferredSource: .alipay)
-        try await Task.sleep(nanoseconds: 200_000_000)
+        await ledger.importAndApproveForRegression(aliasLearningText, preferredSource: .alipay)
         let importedForAlias = ledger.transactions.first { $0.merchant == "Example Restaurant Management Co." }
         reporter.check(importedForAlias != nil, "LedgerStore imports full merchant before alias learning")
         if let importedForAlias {
@@ -7541,8 +7542,7 @@ struct OfflineRegression {
         时间：2026/03/28 12:30
         备注：商户别名确认保存
         """
-        ledger.importRecognizedText(confirmedAliasLearningText, preferredSource: .alipay)
-        try await Task.sleep(nanoseconds: 200_000_000)
+        await ledger.importAndApproveForRegression(confirmedAliasLearningText, preferredSource: .alipay)
         let confirmedAliasSource = ledger.transactions.first { $0.merchant == "Example Restaurant Management Branch" }
         reporter.check(confirmedAliasSource != nil, "LedgerStore imports second full merchant before confirmed alias learning")
         if let confirmedAliasSource {
@@ -7573,8 +7573,7 @@ struct OfflineRegression {
         CASHIER 12
         04/23/2026 18:02
         """
-        ledger.importRecognizedText(multiItemNoTotalText, preferredSource: .manual)
-        try await Task.sleep(nanoseconds: 200_000_000)
+        await ledger.importAndApproveForRegression(multiItemNoTotalText, preferredSource: .manual)
         reporter.check(ledger.transactions.count == initialCount + 5, "LedgerStore does not persist multi-item receipt without reliable total")
         reporter.check(
             ledger.lastImportSummary?.contains("总金额") == true || ledger.lastImportSummary?.contains("total amount") == true,
@@ -7827,7 +7826,7 @@ struct OfflineRegression {
             )
 
             _ = ledger.applyDataCleaningPreview(normalizationPreview)
-            ledger.importRecognizedText(
+            await ledger.importAndApproveForRegression(
                 """
                 支付宝
                 交易成功
@@ -7838,7 +7837,6 @@ struct OfflineRegression {
                 """,
                 preferredSource: .alipay
             )
-            try await Task.sleep(nanoseconds: 200_000_000)
             reporter.check(
                 ledger.transactions.contains { $0.merchant == "Normalization Coffee" && abs($0.amount - 32) < 0.001 },
                 "LedgerStore applies accepted merchant normalization to later OCR imports"
@@ -7930,7 +7928,7 @@ struct OfflineRegression {
         reporter.check(!ledger.addTransaction(manual), "LedgerStore rejects manual writes when persistence fails")
         reporter.check(ledger.transactions.isEmpty, "LedgerStore does not publish failed manual writes")
 
-        ledger.importRecognizedText(
+        await ledger.importAndApproveForRegression(
             """
             支付宝
             交易成功
@@ -7940,7 +7938,6 @@ struct OfflineRegression {
             """,
             preferredSource: .alipay
         )
-        try? await Task.sleep(nanoseconds: 200_000_000)
         reporter.check(ledger.transactions.isEmpty, "LedgerStore rolls back failed OCR persistence before publishing")
         reporter.check(ledger.recentImports.isEmpty, "LedgerStore does not publish failed OCR imports")
     }
@@ -8358,5 +8355,21 @@ struct OfflineRegression {
         let lhsComponents = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: lhs)
         let rhsComponents = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: rhs)
         return lhsComponents == rhsComponents
+    }
+}
+
+@MainActor
+private extension LedgerStore {
+    func importAndApproveForRegression(_ text: String, preferredSource: ReceiptSource) async {
+        importRecognizedText(text, preferredSource: preferredSource)
+        try? await Task.sleep(nanoseconds: 200_000_000)
+        guard let draft = pendingReceiptReview else { return }
+        let receipt = draft.receipt
+        let code = receipt.currencyCode ?? "CNY"
+        saveReceiptReview(draft,
+                          approval: .init(draftID: draft.id, amount: receipt.amount, currencyCode: code),
+                          merchant: receipt.merchant, amount: receipt.amount, currencyCode: code,
+                          source: receipt.source, category: receipt.suggestedCategory, occurredAt: receipt.occurredAt,
+                          note: draft.notePrefix, conversionQuote: nil)
     }
 }

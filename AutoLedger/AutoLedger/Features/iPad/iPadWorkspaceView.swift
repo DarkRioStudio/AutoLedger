@@ -447,7 +447,10 @@ private enum IPadBatchImportSheet: Identifiable {
 
 private struct IPadBatchCandidateDraft: Equatable {
     var merchant: String
-    var amountText: String
+    var amountText: String {
+        didSet { if amountText != oldValue { amountVerified = false } }
+    }
+    var amountVerified = false
     var occurredAt: Date
     var category: TransactionCategory
     var source: ReceiptSource
@@ -488,11 +491,7 @@ private struct IPadBatchCandidateDraft: Equatable {
     }
 
     var amount: Double? {
-        let normalized = amountText
-            .replacingOccurrences(of: "¥", with: "")
-            .replacingOccurrences(of: ",", with: "")
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-        return Double(normalized)
+        LedgerAmountInputParser.parseReviewed(amountText)
     }
 
     var isValid: Bool {
@@ -500,7 +499,7 @@ private struct IPadBatchCandidateDraft: Equatable {
     }
 
     func transaction() -> Transaction? {
-        guard isValid, let amount else { return nil }
+        guard amountVerified, isValid, let amount else { return nil }
         return Transaction(
             merchant: merchant.trimmingCharacters(in: .whitespacesAndNewlines),
             amount: amount,
@@ -2002,7 +2001,7 @@ private struct IPadBatchImportWorkspaceView: View {
                             }
                             .buttonStyle(.borderedProminent)
                             .tint(AppTheme.accent)
-                            .disabled(!candidateDraft.isValid)
+                            .disabled(!candidateDraft.isValid || !candidateDraft.amountVerified || draftItemID != item.id)
                         }
 
                         if item.canRetry {
@@ -2062,6 +2061,12 @@ private struct IPadBatchImportWorkspaceView: View {
                             displayedComponents: [.date, .hourAndMinute]
                         )
                     }
+
+                    let code = store.ledgerCurrencyCode(for: store.targetLedgerIDForNewTransactions)
+                    Toggle(String(format: String(localized: "receipt_confirm.checked_format"), code, candidateDraft.amount ?? 0),
+                           isOn: $candidateDraft.amountVerified)
+                        .disabled(candidateDraft.amount == nil)
+                        .onChange(of: code) { _, _ in candidateDraft.amountVerified = false }
 
                     HStack(spacing: 12) {
                         Picker("transaction_editor.category", selection: $candidateDraft.category) {
@@ -2164,9 +2169,12 @@ private struct IPadBatchImportWorkspaceView: View {
     }
 
     private func saveCandidate(_ item: BatchImportQueueItem) {
-        guard canSaveCandidate(item),
+        guard canSaveCandidate(item), draftItemID == item.id,
               let transaction = candidateDraft.transaction() else { return }
-        store.addTransaction(transaction)
+        guard store.addTransaction(transaction) else {
+            lastRecognitionSummary = String(localized: "transaction_editor.save_failed.message")
+            return
+        }
         updateQueueItem(item.converted(transactionID: transaction.id))
         selectedItemID = item.id
         syncCandidateDraft(force: true)
@@ -2261,7 +2269,7 @@ private struct IPadBatchImportWorkspaceView: View {
                 throw OCRServiceError.loadFailed
             }
             let text = try ocrService.recognizeText(from: data)
-            store.importRecognizedText(text, imageSource: .photoLibrary)
+            store.importRecognizedText(text, imageSource: .photoLibrary, originalImageData: data)
         } catch {
             store.setImportError(error.localizedDescription, imageSource: .photoLibrary)
         }
@@ -2274,7 +2282,7 @@ private struct IPadBatchImportWorkspaceView: View {
 
         do {
             let text = try ocrService.recognizeText(from: data)
-            store.importRecognizedText(text, imageSource: .camera)
+            store.importRecognizedText(text, imageSource: .camera, originalImageData: data)
         } catch {
             store.setImportError(error.localizedDescription, imageSource: .camera)
         }
@@ -2293,7 +2301,7 @@ private struct IPadBatchImportWorkspaceView: View {
 
         do {
             let text = try ocrService.recognizeText(from: data)
-            store.importRecognizedText(text, imageSource: .clipboard)
+            store.importRecognizedText(text, imageSource: .clipboard, originalImageData: data)
         } catch {
             store.setImportError(error.localizedDescription, imageSource: .clipboard)
         }

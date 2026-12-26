@@ -19,6 +19,14 @@ public enum LedgerAmountInputParser {
         return amount
     }
 
+    /// Never silently discard a minus sign, internal space, letter, or a second separator during OCR review.
+    public static func parseReviewed(_ text: String) -> Double? {
+        let value = normalize(text).replacingOccurrences(of: ",", with: ".")
+        guard value.range(of: #"^[0-9]+(?:\.[0-9]{1,2})?$"#, options: .regularExpression) != nil,
+              let amount = Double(value), amount.isFinite, amount > 0 else { return nil }
+        return amount
+    }
+
     private static func normalize(_ text: String) -> String {
         text
             .applyingTransform(.fullwidthToHalfwidth, reverse: false)?

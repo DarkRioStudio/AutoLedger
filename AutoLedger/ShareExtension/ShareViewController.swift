@@ -185,52 +185,119 @@ class ShareViewController: UIViewController {
                 contextText: text
             )
 
-            let existing = (try? store.loadTransactions()) ?? []
-            let isDuplicate = existing.contains {
-                $0.merchant == receiptForSave.merchant &&
-                abs($0.amount - receiptForSave.amount) < 0.01 &&
-                abs($0.occurredAt.timeIntervalSince(receiptForSave.occurredAt)) < 60
+            DispatchQueue.main.async {
+                self.reviewImage(imageData, receipt: receiptForSave, text: text, store: store)
             }
+        }
+    }
 
-            // OCR 文本 Jaccard 相似度去重
-            let isOCRDuplicate: Bool = {
-                ImportDuplicateDetector.hasOCRTextDuplicate(
-                    rawText: text,
-                    debugRecords: (try? store.loadDebugEvents()) ?? [],
-                    activeTransactionIDs: Set(existing.map(\.id)),
-                    parsedAmount: receiptForSave.amount,
-                    threshold: 0.8
-                )
-            }()
+    private func reviewImage(_ data: Data, receipt: ImportedReceipt, text: String, store: SQLiteTransactionStore) {
+        let ledgerID = defaultWriteLedgerIDForSharedImports()
+        guard let profiles = try? store.loadLedgerProfiles(includeArchived: false) else {
+            finish(message: String(localized: "share.error.database_failed"))
+            return
+        }
+        let profile = profiles.first { $0.id == ledgerID }
+        let fallback = UserDefaults(suiteName: Self.appGroupIdentifier)?.string(forKey: "sharedExpenseCurrencyCode")
+        guard let code = (profile?.currency ?? fallback ?? Locale.current.currency?.identifier)?.uppercased(),
+              profile != nil || ledgerID == TodaySpendingSummary.defaultLedgerID,
+              ReceiptAmountReviewPolicy.canPostWithoutConversion(receipt, rawText: text, ledgerCurrency: code),
+              let image = UIImage(data: data) else {
+            finish(message: String(localized: "share.review_in_app"))
+            return
+        }
+        activityIndicator.stopAnimating()
+        statusStack.isHidden = true
+        let preview = UIImageView(image: image)
+        preview.contentMode = .scaleAspectFit
+        preview.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
+        preview.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        let message = UILabel()
+        message.numberOfLines = 0
+        message.font = .preferredFont(forTextStyle: .headline)
+        message.textAlignment = .center
+        message.text = String(format: String(localized: "share.review_format"), receipt.merchant, code, receipt.amount)
+        let cancel = UIButton(type: .system)
+        cancel.setTitle(String(localized: "share.cancel"), for: .normal)
+        cancel.addAction(UIAction { [weak self] _ in
+            self?.extensionContext?.completeRequest(returningItems: nil)
+        }, for: .touchUpInside)
+        let confirm = UIButton(configuration: .filled())
+        confirm.setTitle(String(localized: "share.confirm"), for: .normal)
+        let review = UIStackView(arrangedSubviews: [preview, message, confirm, cancel])
+        review.axis = .vertical
+        review.spacing = 12
+        review.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(review)
+        let area = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            review.topAnchor.constraint(equalTo: area.topAnchor, constant: 16),
+            review.leadingAnchor.constraint(equalTo: area.leadingAnchor, constant: 20),
+            review.trailingAnchor.constraint(equalTo: area.trailingAnchor, constant: -20),
+            review.bottomAnchor.constraint(equalTo: area.bottomAnchor, constant: -16)
+        ])
+        confirm.addAction(UIAction { [weak self, weak review] _ in
+            review?.removeFromSuperview()
+            self?.statusStack.isHidden = false
+            self?.saveReviewed(receipt, text: text, store: store, ledgerID: ledgerID, code: code)
+        }, for: .touchUpInside)
+    }
 
-            if isDuplicate || isOCRDuplicate {
-                let msg = String(format: String(localized: "share.duplicate_format"), receiptForSave.merchant, receiptForSave.amount)
-                self.writeDebug(stage: .duplicateSkipped, source: source, rawText: text, receipt: receiptForSave, summary: msg)
-                DispatchQueue.main.async { self.finish(message: msg) }
-                return
-            }
+    private func saveReviewed(_ receiptForSave: ImportedReceipt, text: String, store: SQLiteTransactionStore, ledgerID: String, code: String) {
+        let source = receiptForSave.source
+        guard let transactions = try? store.loadTransactions() else {
+            finish(message: String(localized: "share.error.database_failed"))
+            return
+        }
+        let existing = ImportDuplicateDetector.candidates(
+            transactions, ledgerID: ledgerID, currencyCode: code, ledgerCurrency: code
+        )
+        let isDuplicate = existing.contains {
+            $0.merchant == receiptForSave.merchant &&
+            abs(($0.originalAmount ?? $0.amount) - receiptForSave.amount) < 0.005 &&
+            abs($0.occurredAt.timeIntervalSince(receiptForSave.occurredAt)) < 60
+        }
 
-            let transaction = Transaction(
-                merchant: receiptForSave.merchant,
-                amount: receiptForSave.amount,
-                occurredAt: receiptForSave.occurredAt,
-                category: receiptForSave.suggestedCategory,
-                source: receiptForSave.source,
-                note: String(localized: "share.note")
+        // OCR 文本 Jaccard 相似度去重
+        let isOCRDuplicate: Bool = {
+            ImportDuplicateDetector.hasOCRTextDuplicate(
+                rawText: text,
+                debugRecords: (try? store.loadDebugEvents()) ?? [],
+                activeTransactionIDs: Set(existing.map(\.id)),
+                parsedAmount: receiptForSave.amount,
+                threshold: 0.8
             )
+        }()
 
-            do {
-                try store.save(transaction: transaction)
-                self.markLedgerSaveNeedsCloudPush()
-                self.writeShareResult(ocrText: text, receipt: receiptForSave)
-                var msg = String(format: String(localized: "share.saved_format"), receiptForSave.merchant, receiptForSave.amount)
-                self.writeDebug(stage: .persisted, source: source, rawText: text, receipt: receiptForSave, summary: msg, transactionID: transaction.id)
-                DispatchQueue.main.async { self.finish(message: msg, showsSuccessIcon: true) }
-            } catch {
-                let debugMessage = String(format: String(localized: "share.debug.persistence_failed_format"), error.localizedDescription)
-                self.writeDebug(stage: .persistenceFailed, source: source, rawText: text, receipt: receiptForSave, summary: debugMessage)
-                DispatchQueue.main.async { self.finish(message: String(localized: "share.error.persistence_failed")) }
-            }
+        if isDuplicate || isOCRDuplicate {
+            let msg = String(format: String(localized: "share.duplicate_format"), receiptForSave.merchant, code, receiptForSave.amount)
+            self.writeDebug(stage: .duplicateSkipped, source: source, rawText: text, receipt: receiptForSave, summary: msg)
+            DispatchQueue.main.async { self.finish(message: msg) }
+            return
+        }
+
+        let transaction = Transaction(
+            merchant: receiptForSave.merchant,
+            amount: receiptForSave.amount,
+            occurredAt: receiptForSave.occurredAt,
+            category: receiptForSave.suggestedCategory,
+            source: receiptForSave.source,
+            note: String(localized: "share.note"),
+            ledgerID: ledgerID,
+            ledgerCurrencyCode: code
+        )
+
+        do {
+            try store.save(transaction: transaction)
+            self.markLedgerSaveNeedsCloudPush()
+            self.writeShareResult(ocrText: text, receipt: receiptForSave)
+            let msg = String(format: String(localized: "share.saved_format"), receiptForSave.merchant, code, receiptForSave.amount)
+            self.writeDebug(stage: .persisted, source: source, rawText: text, receipt: receiptForSave, summary: msg, transactionID: transaction.id)
+            DispatchQueue.main.async { self.finish(message: msg, showsSuccessIcon: true) }
+        } catch {
+            let debugMessage = String(format: String(localized: "share.debug.persistence_failed_format"), error.localizedDescription)
+            self.writeDebug(stage: .persistenceFailed, source: source, rawText: text, receipt: receiptForSave, summary: debugMessage)
+            DispatchQueue.main.async { self.finish(message: String(localized: "share.error.persistence_failed")) }
         }
     }
 

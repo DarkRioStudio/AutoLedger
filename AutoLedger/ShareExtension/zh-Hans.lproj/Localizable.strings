@@ -5,9 +5,9 @@
 "share.error.ocr_failed_format" = "OCR 失败：%@";
 "share.error.recognition_failed" = "识别失败，请打开 App 手动导入";
 "share.error.database_failed" = "数据库打开失败";
-"share.duplicate_format" = "%@ ¥%.2f 已存在";
+"share.duplicate_format" = "%@ %@ %.2f 已存在";
 "share.note" = "分享导入";
-"share.saved_format" = "已记好：%@ ¥%.2f";
+"share.saved_format" = "已记好：%@ %@ %.2f";
 "share.multi_receipt_warning" = "\n⚠️ 图片中可能有多笔账单，仅识别了一笔，建议单独截图后分别导入";
 "share.error.persistence_failed" = "入账失败，请打开 App 确认";
 "share.debug.parse_failed" = "Share Extension 解析失败";
@@ -18,3 +18,8 @@
 "share.hotel_folio.error.read_failed" = "读取 PDF 失败";
 "share.hotel_folio.error.cannot_open_pdf" = "无法打开 PDF 文件";
 "share.hotel_folio.error.empty_text" = "PDF 中未提取到可识别文本";
+
+"share.review_format" = "%@ · %@ %.2f\n请对照原图核对实付金额。需要修改时请取消并在 App 中导入。";
+"share.cancel" = "取消";
+"share.confirm" = "金额正确，保存";
+"share.review_in_app" = "未入账。请在 App 中核对原图、金额和账本币种。";

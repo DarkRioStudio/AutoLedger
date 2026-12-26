@@ -5,9 +5,9 @@
 "share.error.ocr_failed_format" = "OCR failed: %@";
 "share.error.recognition_failed" = "Recognition failed. Open AutoLedger and import it manually.";
 "share.error.database_failed" = "Could not open the database";
-"share.duplicate_format" = "%@ ¥%.2f already exists";
+"share.duplicate_format" = "%@ %@ %.2f already exists";
 "share.note" = "Imported from Share Extension";
-"share.saved_format" = "Saved: %@ ¥%.2f";
+"share.saved_format" = "Saved: %@ %@ %.2f";
 "share.multi_receipt_warning" = "\nThe image may contain multiple bills. Only one was recognized; consider importing separate screenshots.";
 "share.error.persistence_failed" = "Failed to save. Open AutoLedger to confirm.";
 "share.debug.parse_failed" = "Share Extension parsing failed";
@@ -18,3 +18,8 @@
 "share.hotel_folio.error.read_failed" = "Failed to read the PDF";
 "share.hotel_folio.error.cannot_open_pdf" = "Could not open the PDF file";
 "share.hotel_folio.error.empty_text" = "No recognizable text was extracted from the PDF";
+
+"share.review_format" = "%@ · %@ %.2f\nCheck the amount paid against the original. To edit it, cancel and import in the app.";
+"share.cancel" = "Cancel";
+"share.confirm" = "Amount is correct. Save";
+"share.review_in_app" = "Not saved. Review the image, amount and currency in the app.";

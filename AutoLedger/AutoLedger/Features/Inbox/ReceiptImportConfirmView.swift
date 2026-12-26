@@ -15,6 +15,9 @@ struct ReceiptImportConfirmView: View {
     @State private var note: String
     @State private var conversionPreviewState: CurrencyConversionPreviewState = .idle
     @State private var saveErrorMessage: String?
+    @State private var approval: ReceiptAmountApproval?
+    @State private var showOriginal = false
+    @FocusState private var editingAmount: Bool
 
     init(draft: ReceiptImportReviewDraft) {
         self.draft = draft
@@ -28,11 +31,15 @@ struct ReceiptImportConfirmView: View {
     }
 
     private var parsedAmount: Double {
-        LedgerAmountInputParser.parse(amountText) ?? 0
+        LedgerAmountInputParser.parseReviewed(amountText) ?? 0
+    }
+
+    private var currentAmount: ReceiptAmountApproval {
+        ReceiptAmountApproval(draftID: draft.id, amount: parsedAmount, currencyCode: currencyCode)
     }
 
     private var canSave: Bool {
-        parsedAmount > 0 && !merchant.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        parsedAmount > 0 && approval == currentAmount && !merchant.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     private var targetCurrencyCode: String {
@@ -73,16 +80,77 @@ struct ReceiptImportConfirmView: View {
         NavigationStack {
             Form {
                 Section {
-                    Text(String(format: String(localized: "receipt_confirm.confidence_format"), draft.receipt.confidence))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    Text(String(format: String(localized: "import_ledger_json.confirm.currency_format"), currencyCode))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    if let image = draft.originalImageData.flatMap({ UIImage(data: $0) }) {
+                        Button {
+                            editingAmount = false
+                            showOriginal = true
+                        } label: {
+                            HStack(spacing: 14) {
+                                Image(uiImage: image)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 56, height: 72)
+                                    .clipShape(RoundedRectangle(cornerRadius: 5))
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Label("receipt_confirm.original", systemImage: "arrow.up.left.and.arrow.down.right")
+                                        .font(.headline)
+                                    Text("receipt_confirm.compare").font(.subheadline).foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                        .accessibilityIdentifier("receipt.original")
+                        .sheet(isPresented: $showOriginal) {
+                            ReceiptImagePreview(image: image)
+                        }
+                    } else {
+                        Label("receipt_confirm.compare", systemImage: "doc.text.magnifyingglass")
+                    }
+                    if draft.multiReceiptDetected {
+                        Label("receipt_confirm.multi_receipt_notice", systemImage: "exclamationmark.triangle")
+                            .font(.subheadline)
+                    }
+                    TextField("transaction_editor.amount", text: $amountText)
+                        .keyboardType(.decimalPad)
+                        .font(.title.monospacedDigit().weight(.semibold))
+                        .focused($editingAmount)
+                        .accessibilityIdentifier("receipt.amount")
+                        .onChange(of: amountText) { _, _ in approval = nil }
+                    if parsedAmount == 0 {
+                        Text("receipt_confirm.invalid").foregroundStyle(.red).font(.footnote)
+                    }
+                    Picker("hotel_stay.review.currency", selection: $currencyCode) {
+                        ForEach(LedgerCurrencyOption.common) { option in
+                            Text(option.localizedTitle).tag(option.code)
+                        }
+                    }
+
+                    .onChange(of: currencyCode) { _, _ in approval = nil }
+
+                    if shouldShowCurrencyConversion {
+                        CurrencyConversionPreviewCard(
+                            sourceAmount: parsedAmount,
+                            sourceCurrencyCode: currencyCode,
+                            targetCurrencyCode: targetCurrencyCode,
+                            state: conversionPreviewState,
+                            onRetry: retryConversionPreview
+                        )
+                    }
+
+                    Toggle(isOn: Binding(
+                        get: { approval == currentAmount },
+                        set: { checked in
+                            editingAmount = false
+                            approval = checked ? currentAmount : nil
+                        }
+                    )) {
+                        Text(String(format: String(localized: "receipt_confirm.checked_format"), currencyCode, parsedAmount))
+                            .font(.headline.monospacedDigit())
+                    }
+                    .disabled(parsedAmount <= 0)
+                    .accessibilityIdentifier("receipt.verify")
                 } header: {
-                    Text("receipt_confirm.section.review")
-                } footer: {
-                    Text("receipt_confirm.footer")
+                    Text("transaction_editor.section.amount")
                 }
 
                 Section("transaction_editor.section.basic") {
@@ -105,27 +173,6 @@ struct ReceiptImportConfirmView: View {
                             .font(.caption)
                             .foregroundStyle(.orange)
                     }
-                }
-
-                Section("transaction_editor.section.amount") {
-                    TextField("transaction_editor.amount", text: $amountText)
-                        .keyboardType(.decimalPad)
-
-                    Picker("hotel_stay.review.currency", selection: $currencyCode) {
-                        ForEach(LedgerCurrencyOption.common) { option in
-                            Text(option.localizedTitle).tag(option.code)
-                        }
-                    }
-
-                    if shouldShowCurrencyConversion {
-                        CurrencyConversionPreviewCard(
-                            sourceAmount: parsedAmount,
-                            sourceCurrencyCode: currencyCode,
-                            targetCurrencyCode: targetCurrencyCode,
-                            state: conversionPreviewState,
-                            onRetry: retryConversionPreview
-                        )
-                    }
 
                     Picker("transaction_editor.category", selection: $category) {
                         ForEach(TransactionCategory.allCases) { item in
@@ -141,7 +188,6 @@ struct ReceiptImportConfirmView: View {
                     Text(draft.rawText)
                         .font(.footnote.monospaced())
                         .foregroundStyle(AppTheme.mutedInk)
-                        .lineLimit(8)
                         .textSelection(.enabled)
                 }
             }
@@ -170,6 +216,7 @@ struct ReceiptImportConfirmView: View {
                         save()
                     }
                     .disabled(!canSave)
+                    .accessibilityIdentifier("receipt.save")
                 }
             }
             .alert("transaction_editor.save_failed.title", isPresented: Binding(
@@ -186,6 +233,7 @@ struct ReceiptImportConfirmView: View {
     private func save() {
         let didSave = store.saveReceiptReview(
             draft,
+            approval: approval,
             merchant: merchant.trimmingCharacters(in: .whitespacesAndNewlines),
             amount: parsedAmount,
             currencyCode: currencyCode,
@@ -289,6 +337,39 @@ struct ReceiptImportConfirmView: View {
         } catch {
             guard !Task.isCancelled else { return }
             conversionPreviewState = .failed
+        }
+    }
+}
+
+private struct ReceiptImagePreview: View {
+    let image: UIImage
+    @Environment(\.dismiss) private var dismiss
+    @State private var zoomed = false
+
+    var body: some View {
+        NavigationStack {
+            GeometryReader { area in
+                ScrollView([.vertical, .horizontal]) {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: area.size.width * (zoomed ? 2 : 1))
+                        .accessibilityLabel("receipt_confirm.original")
+                        .onTapGesture(count: 2) { zoomed.toggle() }
+                }
+            }
+            .navigationTitle("receipt_confirm.original")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { zoomed.toggle() } label: {
+                        Image(systemName: zoomed ? "minus.magnifyingglass" : "plus.magnifyingglass")
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("common.done") { dismiss() }
+                }
+            }
         }
     }
 }

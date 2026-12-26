@@ -22,6 +22,8 @@ public struct OCRResult: Sendable {
     public let text: String
     /// 所有识别单词中置信度最低值（0–1）；值越低说明截图模糊或字符识别不确定
     public let minimumWordConfidence: Float
+    /// For shortcut decisions, unrelated fine print must not turn a clear payment into a prompt.
+    public let minimumAmountConfidence: Float
 }
 
 public struct OCRService: Sendable {
@@ -60,7 +62,31 @@ public struct OCRService: Sendable {
         }
 
         let minConfidence = candidates.map(\.confidence).min() ?? 1.0
-        return OCRResult(text: text, minimumWordConfidence: minConfidence)
+        let amountConfidence = candidates.lazy.filter {
+            $0.string.range(of: #"(?:[¥￥$€£₩]\s*\d|\d[.,]\d{1,2}(?!\d)|[A-Z]{3}\s+\d|^[-−]?\d+$)"#,
+                            options: .regularExpression) != nil
+        }.map(\.confidence).min()
+        return OCRResult(text: text, minimumWordConfidence: minConfidence,
+                         minimumAmountConfidence: amountConfidence ?? minConfidence)
+    }
+
+    /// A second pass reads decimal digits without language correction. The response
+    /// is supporting evidence only; it never replaces the merchant, currency or total.
+    public nonisolated static func corroboratesShortcutAmount(_ amount: Double, in data: Data) -> Bool {
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = false
+        request.recognitionLanguages = ["en-US"]
+        do {
+            try VNImageRequestHandler(data: data).perform([request])
+        } catch {
+            return false
+        }
+        let lines = (request.results ?? []).compactMap { observation -> String? in
+            guard let candidate = observation.topCandidates(1).first, candidate.confidence >= 0.75 else { return nil }
+            return candidate.string
+        }
+        return ReceiptAmountReviewPolicy.matchesSecondReading(amount, lines: lines)
     }
 
     /// 仅返回文本的简便方法（置信度不需要时使用）。

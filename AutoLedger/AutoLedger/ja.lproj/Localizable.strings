@@ -580,7 +580,7 @@
 "inbox.hero.top_merchant.accessibility_hint" = "加盟店ランキングを開く";
 "inbox.recent_imports" = "最近の結果";
 "inbox.quick_setup.title" = "ワンタップ記帳";
-"inbox.quick_setup.subtitle" = "ショートカットをアクションボタンに割り当てると、長押しでスクリーンショットを記録できます。";
+"inbox.quick_setup.subtitle" = "決済画面をショートカットで記帳。金額が不確かなときは保存前に確認します。";
 "inbox.quick_setup.step1.title" = "ショートカットを取得";
 "inbox.quick_setup.step1.detail" = "Quick Ledger ショートカットを iPhone に追加します。";
 "inbox.quick_setup.add_shortcut" = "ショートカットを追加";
@@ -588,7 +588,7 @@
 "inbox.quick_setup.step2.detail" = "設定 -> アクションボタン -> ショートカットに進み、Quick Ledger を選択します。";
 "inbox.quick_setup.open_settings" = "設定を開く";
 "inbox.quick_setup.step3.title" = "長押しで記録";
-"inbox.quick_setup.step3.detail" = "支払い結果画面でアクションボタンを長押しすると、ショートカットが自動撮影、認識、保存します。";
+"inbox.quick_setup.step3.detail" = "決済画面でアクションボタンを長押しします。金額を修正する場合はキャンセルし、アプリから読み込んでください。";
 "inbox.quick_setup.device_hint" = "アクションボタン搭載の iPhone 15 Pro 以降が必要です。";
 "inbox.quick_setup.clipboard_hint" = "支払いスクリーンショットをコピーし、設定で有効にしている場合はアプリに戻ってクリップボードからインポートすることもできます。";
 "inbox.quick_setup.enabled" = "クイック記帳が有効";
@@ -1270,10 +1270,10 @@
 "quick_ledger.database_failed" = "データベースを開けませんでした。AutoLedger を開いて確認してください。";
 "quick_ledger.duplicate.reason.ocr" = "OCR テキストが非常に類似";
 "quick_ledger.duplicate.reason.fields" = "同じ加盟店と金額";
-"quick_ledger.duplicate_format" = "%@ ¥%.2f はすでに存在します（%@）ので、再保存しませんでした。";
+"quick_ledger.duplicate_format" = "%@ %@ %.2f はすでに存在します（%@）ので、再保存しませんでした。";
 "quick_ledger.note" = "ショートカットで保存";
 "quick_ledger.persistence_failed" = "保存に失敗しました。AutoLedger を開いて確認してください。";
-"quick_ledger.saved_format" = "保存済み: %@ ¥%.2f";
+"quick_ledger.saved_format" = "保存済み: %@ %@ %.2f";
 "quick_ledger.multi_receipt_warning" = "\n画像に複数の請求が含まれている可能性があります。1 件のみ認識しました。別々のスクリーンショットを撮ることを検討してください。";
 "voice_ledger.intent.title" = "音声記帳";
 "voice_ledger.intent.description" = "短いフレーズから 1 件の支出を保存します";
@@ -1685,3 +1685,12 @@
 "cleaning.rule.source" = "提案の提供元";
 "cleaning.rule.local" = "ローカルルール";
 "cleaning.rule.last_applied" = "最終適用";
+
+"receipt_confirm.original" = "元の画像を表示";
+"receipt_confirm.compare" = "支払額を原本と照合し、必要に応じて修正してください。";
+"receipt_confirm.checked_format" = "支払額 %@ %.2f を確認しました";
+"receipt_confirm.invalid" = "正の数を小数点以下2桁まで入力してください。";
+"quick_ledger.review_format" = "%@ · %@ %.2f。金額を原本と照合してください。記録しますか？修正する場合はキャンセルしてアプリから読み込んでください。";
+"quick_ledger.review_in_app" = "未保存です。アプリから読み込んで金額と帳簿の通貨を確認してください。";
+"receipt_confirm.duplicate_format" = "%@ はこの帳簿に登録済みの可能性があります。重複保存しませんでした。";
+"ledger.local_title" = "ローカル帳簿";
