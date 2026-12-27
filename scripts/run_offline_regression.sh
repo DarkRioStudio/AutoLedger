@@ -3,6 +3,19 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
+# A missing group reference makes StoreKitTest reject the entire local catalog.
+python3 - "$ROOT/AutoLedger/AutoLedgerSupport.storekit" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as source:
+    groups = json.load(source)["subscriptionGroups"]
+for group in groups:
+    for product in group["subscriptions"]:
+        if product.get("subscriptionGroupID") != group["id"]:
+            sys.exit(f"Invalid StoreKit subscriptionGroupID: {product['productID']}")
+PY
+
 if [[ "${AUTOLEDGER_REGRESSION_SCOPE:-all}" == "release-completion" ]]; then
   python3 "$ROOT/scripts/check_pending_action_center_smoke.py"
   python3 "$ROOT/scripts/check_cloudkit_sync_smoke.py"

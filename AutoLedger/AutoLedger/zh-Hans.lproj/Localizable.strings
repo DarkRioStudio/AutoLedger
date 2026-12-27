@@ -580,7 +580,7 @@
 "inbox.hero.top_merchant.accessibility_hint" = "点击查看商户排行";
 "inbox.recent_imports" = "最近解析";
 "inbox.quick_setup.title" = "一键记账";
-"inbox.quick_setup.subtitle" = "将快捷指令绑定到操作按钮，长按一下即可截图记账。";
+"inbox.quick_setup.subtitle" = "从支付截图开始。清晰单笔可用快捷指令自动记账，疑似错额会提示核对。";
 "inbox.quick_setup.step1.title" = "获取快捷指令";
 "inbox.quick_setup.step1.detail" = "点击下方按钮添加「一键记账」快捷指令到你的 iPhone。";
 "inbox.quick_setup.add_shortcut" = "添加快捷指令";
@@ -588,7 +588,7 @@
 "inbox.quick_setup.step2.detail" = "前往「设置 -> 操作按钮 -> 快捷指令」，选择刚才添加的「一键记账」。";
 "inbox.quick_setup.open_settings" = "打开系统设置";
 "inbox.quick_setup.step3.title" = "长按操作按钮即可记账";
-"inbox.quick_setup.step3.detail" = "在支付结果页面长按操作按钮，快捷指令会自动截图、识别并记入账本。";
+"inbox.quick_setup.step3.detail" = "在支付结果页长按操作按钮。请核对有疑问的金额，如需修改，请取消后在 App 内导入。";
 "inbox.quick_setup.device_hint" = "仅支持 iPhone 15 Pro 及以上带操作按钮的机型。";
 "inbox.quick_setup.clipboard_hint" = "你也可以复制支付截图后回到 App，自动读取剪切板记账（需在设置中开启）。";
 "inbox.quick_setup.enabled" = "一键记账已开启";
@@ -1270,10 +1270,10 @@
 "quick_ledger.database_failed" = "数据库打开失败，请打开 App 确认";
 "quick_ledger.duplicate.reason.ocr" = "OCR文本高度相似";
 "quick_ledger.duplicate.reason.fields" = "同商户同金额";
-"quick_ledger.duplicate_format" = "%@ ¥%.2f 已存在（%@），未重复记录";
+"quick_ledger.duplicate_format" = "%@ %@ %.2f 已存在（%@），未重复记录";
 "quick_ledger.note" = "快捷指令自动记账";
 "quick_ledger.persistence_failed" = "入账失败，请打开 App 确认";
-"quick_ledger.saved_format" = "已记好：%@ ¥%.2f";
+"quick_ledger.saved_format" = "已记好：%@ %@ %.2f";
 "quick_ledger.multi_receipt_warning" = "\n⚠️ 图片中可能有多笔账单，仅识别了一笔，建议单独截图";
 "voice_ledger.intent.title" = "语音记账";
 "voice_ledger.intent.description" = "用一句话记录一笔支出";
@@ -1685,3 +1685,12 @@
 "cleaning.rule.source" = "建议来源";
 "cleaning.rule.local" = "本地规则";
 "cleaning.rule.last_applied" = "最近应用";
+
+"receipt_confirm.original" = "查看原图";
+"receipt_confirm.compare" = "请对照凭证上的实付金额，识别有误可直接修改。";
+"receipt_confirm.checked_format" = "已核对实付 %@ %.2f";
+"receipt_confirm.invalid" = "请输入正数，最多两位小数。";
+"quick_ledger.review_format" = "%@ · %@ %.2f。金额可能有误，请对照原图。确认入账吗？如需修改，请取消并在 App 中导入。";
+"quick_ledger.review_in_app" = "未入账。请在 App 中导入，核对金额和账本币种。";
+"receipt_confirm.duplicate_format" = "%@ 可能已在此账本中，未重复保存。";
+"ledger.local_title" = "本地账本";

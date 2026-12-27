@@ -170,8 +170,17 @@ final class NotificationService: Sendable {
 
         guard UserDefaults.standard.bool(forKey: "subscriptionReminder") else { return }
 
-        for sub in subscriptions where sub.status.isActive {
-            scheduleReminder(for: sub)
+        let active = subscriptions.filter { $0.status.isActive }
+        guard !active.isEmpty else { return }
+        Task { @MainActor in
+            let settings = await center.notificationSettings()
+            if settings.authorizationStatus == .notDetermined {
+                guard (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) == true else { return }
+            } else if settings.authorizationStatus == .denied {
+                return
+            }
+            guard UserDefaults.standard.bool(forKey: "subscriptionReminder") else { return }
+            for sub in active { scheduleReminder(for: sub) }
         }
     }
 

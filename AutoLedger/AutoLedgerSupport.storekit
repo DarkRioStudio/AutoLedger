@@ -148,6 +148,7 @@
           "productID" : "top.darkrio326.AutoLedger.pro.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "AutoLedger Pro Monthly",
+          "subscriptionGroupID" : "8CB30C88-74FC-4D4D-91A5-BA9F02F0BB78",
           "type" : "RecurringSubscription"
         },
         {
@@ -180,6 +181,7 @@
           "productID" : "top.darkrio326.AutoLedger.pro.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "AutoLedger Pro Yearly",
+          "subscriptionGroupID" : "8CB30C88-74FC-4D4D-91A5-BA9F02F0BB78",
           "type" : "RecurringSubscription"
         }
       ]

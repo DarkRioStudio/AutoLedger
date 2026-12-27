@@ -580,7 +580,7 @@
 "inbox.hero.top_merchant.accessibility_hint" = "가맹점 순위 공개";
 "inbox.recent_imports" = "최근 결과";
 "inbox.quick_setup.title" = "원탭 로깅";
-"inbox.quick_setup.subtitle" = "길게 누르면 스크린샷이 기록되도록 작업 버튼에 바로가기를 할당합니다.";
+"inbox.quick_setup.subtitle" = "단축어로 결제 화면을 기록하세요. 금액이 불확실하면 저장 전에 확인합니다.";
 "inbox.quick_setup.step1.title" = "바로가기 받기";
 "inbox.quick_setup.step1.detail" = "iPhone에 Quick Ledger 바로가기를 추가하세요.";
 "inbox.quick_setup.add_shortcut" = "바로가기 추가";
@@ -588,7 +588,7 @@
 "inbox.quick_setup.step2.detail" = "설정 -> 작업 버튼 -> 바로가기로 이동한 후 Quick Ledger를 선택하세요.";
 "inbox.quick_setup.open_settings" = "설정 열기";
 "inbox.quick_setup.step3.title" = "길게 눌러 기록";
-"inbox.quick_setup.step3.detail" = "결제 결과 화면에서 액션 버튼을 길게 누르세요. 바로가기는 이를 캡처하고 인식하고 저장합니다.";
+"inbox.quick_setup.step3.detail" = "결제 화면에서 동작 버튼을 길게 누르세요. 금액을 수정하려면 취소하고 앱에서 가져오세요.";
 "inbox.quick_setup.device_hint" = "작업 버튼이 있는 iPhone 15 Pro 이상의 모델이 필요합니다.";
 "inbox.quick_setup.clipboard_hint" = "설정에서 활성화하면 결제 스크린샷을 복사하고 앱으로 돌아와 클립보드에서 가져올 수도 있습니다.";
 "inbox.quick_setup.enabled" = "빠른 로깅 활성화";
@@ -1270,10 +1270,10 @@
 "quick_ledger.database_failed" = "데이터베이스를 열 수 없습니다. AutoLedger를 열어 확인하세요.";
 "quick_ledger.duplicate.reason.ocr" = "매우 유사한 OCR 텍스트";
 "quick_ledger.duplicate.reason.fields" = "판매자와 금액이 동일합니다.";
-"quick_ledger.duplicate_format" = "%@ ¥%.2f가 이미 존재하므로(%@) 다시 저장되지 않았습니다.";
+"quick_ledger.duplicate_format" = "%@ %@ %.2f가 이미 존재하므로(%@) 다시 저장되지 않았습니다.";
 "quick_ledger.note" = "저장한 사람: Shortcuts";
 "quick_ledger.persistence_failed" = "저장하지 못했습니다. AutoLedger를 열어 확인하세요.";
-"quick_ledger.saved_format" = "저장됨: %@ ¥%.2f";
+"quick_ledger.saved_format" = "저장됨: %@ %@ %.2f";
 "quick_ledger.multi_receipt_warning" = "이미지에는 여러 개의 청구서가 포함될 수 있습니다. 하나만 인식되었습니다. 별도의 스크린샷을 찍는 것을 고려해 보세요.";
 "voice_ledger.intent.title" = "보이스 레저";
 "voice_ledger.intent.description" = "짧은 문구로 하나의 비용을 절약하세요";
@@ -1685,3 +1685,12 @@
 "cleaning.rule.source" = "제안 출처";
 "cleaning.rule.local" = "로컬 규칙";
 "cleaning.rule.last_applied" = "최근 적용";
+
+"receipt_confirm.original" = "원본 보기";
+"receipt_confirm.compare" = "영수증의 실제 결제 금액을 확인하고 필요하면 수정하세요.";
+"receipt_confirm.checked_format" = "결제 금액 %@ %.2f 확인 완료";
+"receipt_confirm.invalid" = "소수점 이하 두 자리까지 양수를 입력하세요.";
+"quick_ledger.review_format" = "%@ · %@ %.2f. 원본과 금액을 대조하세요. 저장할까요? 수정하려면 취소하고 앱에서 가져오세요.";
+"quick_ledger.review_in_app" = "저장하지 않았습니다. 앱에서 가져와 금액과 장부 통화를 확인하세요.";
+"receipt_confirm.duplicate_format" = "%@ 항목이 장부에 있을 수 있어 중복 저장하지 않았습니다.";
+"ledger.local_title" = "로컬 장부";

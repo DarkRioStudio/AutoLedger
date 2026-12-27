@@ -982,7 +982,7 @@ struct SubscriptionListView: View {
         do {
             guard let data = try await item.loadTransferable(type: Data.self) else { return }
             let text = try ocrService.recognizeText(from: data)
-            store.importRecognizedText(text, notePrefix: String(localized: "subscriptions.renewal_screenshot_note"))
+            store.importRecognizedText(text, notePrefix: String(localized: "subscriptions.renewal_screenshot_note"), originalImageData: data)
         } catch {
             store.setImportError(error.localizedDescription, imageSource: .photoLibrary)
         }

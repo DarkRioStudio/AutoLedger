@@ -589,7 +589,7 @@
 "inbox.quick_setup.step2.detail" = "前往「設定 -> 操作按鈕 -> 捷徑」，選擇剛才新增的「一鍵記帳」。";
 "inbox.quick_setup.open_settings" = "開啟系統設定";
 "inbox.quick_setup.step3.title" = "長按操作按鈕即可記帳";
-"inbox.quick_setup.step3.detail" = "在支付結果頁面長按操作按鈕，捷徑會自動截圖、識別並記入帳本。";
+"inbox.quick_setup.step3.detail" = "在付款結果頁長按動作按鈕。請核對有疑問的金額，如需修改，請取消後在 App 內匯入。";
 "inbox.quick_setup.device_hint" = "僅支援 iPhone 15 Pro 及以上帶操作按鈕的機型。
 ";
 "inbox.quick_setup.clipboard_hint" = "你也可以複製支付截圖後回到 App，自動讀取剪貼板記帳（需在設定中開啟）。";
@@ -1273,10 +1273,10 @@
 "quick_ledger.database_failed" = "資料庫開啟失敗，請開啟 App 確認";
 "quick_ledger.duplicate.reason.ocr" = "OCR文字高度相似";
 "quick_ledger.duplicate.reason.fields" = "同商家同金額";
-"quick_ledger.duplicate_format" = "%@ ¥%.2f 已存在（%@），未重複記錄";
+"quick_ledger.duplicate_format" = "%@ %@ %.2f 已存在（%@），未重複記錄";
 "quick_ledger.note" = "捷徑自動記帳";
 "quick_ledger.persistence_failed" = "入帳失敗，請開啟 App 確認";
-"quick_ledger.saved_format" = "已記好：%@ ¥%.2f";
+"quick_ledger.saved_format" = "已記好：%@ %@ %.2f";
 "quick_ledger.multi_receipt_warning" = "\n⚠️ 圖片中可能有多筆帳單，僅識別了一筆，建議單獨截圖";
 "voice_ledger.intent.title" = "語音記帳";
 "voice_ledger.intent.description" = "用一句話記錄一筆支出";
@@ -1688,3 +1688,12 @@
 "cleaning.rule.source" = "建議來源";
 "cleaning.rule.local" = "本機規則";
 "cleaning.rule.last_applied" = "最近套用";
+
+"receipt_confirm.original" = "查看原圖";
+"receipt_confirm.compare" = "請對照憑證上的實付金額，辨識有誤可直接修改。";
+"receipt_confirm.checked_format" = "已核對實付 %@ %.2f";
+"receipt_confirm.invalid" = "請輸入正數，最多兩位小數。";
+"quick_ledger.review_format" = "%@ · %@ %.2f。金額可能有誤，請對照原圖。確認入帳嗎？如需修改，請取消並在 App 中匯入。";
+"quick_ledger.review_in_app" = "未入帳。請在 App 中匯入，核對金額和帳本幣別。";
+"receipt_confirm.duplicate_format" = "%@ 可能已在此帳本中，未重複儲存。";
+"ledger.local_title" = "本機帳本";

@@ -136,6 +136,14 @@ struct ReceiptImportReviewDraft: Identifiable {
     let llmTrace: SmartReceiptParser.LLMTrace?
     let usedRuleFallback: Bool
     let multiReceiptDetected: Bool
+    // Only held while this draft is being reviewed. Never add this to backup or analytics payloads.
+    var originalImageData: Data? = nil
+}
+
+struct ReceiptAmountApproval: Equatable {
+    let draftID: UUID
+    let amount: Double
+    let currencyCode: String
 }
 
 final class LedgerStore: ObservableObject {
@@ -751,7 +759,12 @@ final class LedgerStore: ObservableObject {
     }
 
     var currentLedgerTitle: String {
-        currentLedgerScopeName
+        let title = currentLedgerScopeName
+        if !isShowingAllLedgers, selectedLedgerID == TodaySpendingSummary.defaultLedgerID,
+           title == TodaySpendingSummary.defaultLedgerName {
+            return localizedMessage("ledger.local_title", fallback: title)
+        }
+        return title
     }
 
     var currentLedgerCurrencyCode: String {
@@ -852,6 +865,7 @@ final class LedgerStore: ObservableObject {
     }
 
     func defaultCurrencyPreferenceDidChange() {
+        Self.appGroupDefaults?.set(ExpenseCurrencyPreference.currentCode, forKey: "sharedExpenseCurrencyCode")
         invalidateMonthlyReportCaches()
         objectWillChange.send()
         reloadWidgets()
@@ -1079,7 +1093,7 @@ final class LedgerStore: ObservableObject {
         notePrefix: String? = nil,
         imageSource: ImageSource = .photoLibrary,
         ocrMinConfidence: Float? = nil,
-        requiresConfirmation: Bool = false
+        originalImageData: Data? = nil
     ) {
         let normalizedText = text
             .replacingOccurrences(of: "\r\n", with: "\n")
@@ -1170,52 +1184,25 @@ final class LedgerStore: ObservableObject {
 
             case .transaction(let result, let normalizedText, _, let multiReceiptDetected):
                 lastParsedReceipt = result.receipt
-                let providerName = result.llmTrace?.providerDisplayName ?? "规则"
-                let latency = result.llmTrace?.latencyMs ?? 0
-                logger.info("[解析] 模型=\(providerName) 耗时=\(latency)ms 商户=\(result.receipt.merchant) 金额=\(result.receipt.amount) 时间=\(AppFormatters.exportDateTime(result.receipt.occurredAt)) 分类=\(result.receipt.suggestedCategory.title) 规则兜底=\(result.usedRuleFallback ? "是" : "否")")
-                if requiresConfirmation {
-                    pendingReceiptReview = ReceiptImportReviewDraft(
-                        receipt: result.receipt,
-                        rawText: normalizedText,
-                        notePrefix: resolvedNotePrefix,
-                        imageSource: imageSource,
-                        llmTrace: result.llmTrace,
-                        usedRuleFallback: result.usedRuleFallback,
-                        multiReceiptDetected: multiReceiptDetected
-                    )
-                    lastImportSummary = localizedMessage(
-                        "receipt_confirm.pending_summary",
-                        fallback: "已识别到账单信息，请确认后保存。"
-                    )
-                    if multiReceiptDetected {
-                        appendImportSummary(localizedMessage(
-                            "receipt_confirm.multi_receipt_notice",
-                            fallback: "检测到图片中可能包含多笔账单，当前仅识别了一笔。建议将每笔账单单独截图后分别导入。"
-                        ))
-                    }
-                    return
-                }
-                createTransaction(
-                    from: result.receipt,
+                pendingReceiptReview = ReceiptImportReviewDraft(
+                    receipt: result.receipt,
                     rawText: normalizedText,
                     notePrefix: resolvedNotePrefix,
                     imageSource: imageSource,
                     llmTrace: result.llmTrace,
-                    usedRuleFallback: result.usedRuleFallback
+                    usedRuleFallback: result.usedRuleFallback,
+                    multiReceiptDetected: multiReceiptDetected,
+                    originalImageData: originalImageData
                 )
-
-                if let diagnostics = result.receipt.parseDiagnostics,
-                   diagnostics.isMultiItemReceipt,
-                   diagnostics.totalMatched {
-                    let notice = localizedMessage(
-                        "receipt.multi_item_single_expense_notice",
-                        fallback: "检测到多商品小票，当前版本将按总金额记录为一笔支出"
-                    )
-                    appendImportSummary(notice)
-                }
-
+                lastImportSummary = localizedMessage(
+                    "receipt_confirm.pending_summary",
+                    fallback: "已识别到账单信息，请确认后保存。"
+                )
                 if multiReceiptDetected {
-                    appendImportSummary("⚠️ 检测到图片中可能包含多笔账单，当前仅识别了一笔。建议将每笔账单单独截图后分别导入。")
+                    appendImportSummary(localizedMessage(
+                        "receipt_confirm.multi_receipt_notice",
+                        fallback: "检测到图片中可能包含多笔账单，当前仅识别了一笔。建议将每笔账单单独截图后分别导入。"
+                    ))
                 }
             }
         }
@@ -1252,6 +1239,7 @@ final class LedgerStore: ObservableObject {
     @discardableResult
     func saveReceiptReview(
         _ review: ReceiptImportReviewDraft,
+        approval: ReceiptAmountApproval?,
         merchant: String,
         amount: Double,
         currencyCode: String,
@@ -1261,6 +1249,11 @@ final class LedgerStore: ObservableObject {
         note: String,
         conversionQuote: CurrencyConversionPreviewQuote?
     ) -> Bool {
+        guard pendingReceiptReview?.id == review.id,
+              amount.isFinite, amount > 0,
+              approval == ReceiptAmountApproval(draftID: review.id, amount: amount, currencyCode: currencyCode)
+        else { return false }
+
         let updatedReceipt = ImportedReceipt(
             source: source,
             merchant: merchant,
@@ -1511,7 +1504,7 @@ final class LedgerStore: ObservableObject {
                 logger.warning("[OCR] 剪贴板截图识别置信度偏低：\(String(format: "%.2f", ocrResult.minimumWordConfidence))，将启用 LLM 金额验证")
             }
             importRecognizedText(ocrResult.text, imageSource: .clipboard,
-                                 ocrMinConfidence: ocrResult.minimumWordConfidence)
+                                 ocrMinConfidence: ocrResult.minimumWordConfidence, originalImageData: data)
         } catch {
             setImportError(error.localizedDescription, imageSource: .clipboard)
         }
@@ -3014,7 +3007,7 @@ final class LedgerStore: ObservableObject {
         }
 
         if hasDuplicate(receipt, rawText: rawText) {
-            let summary = "\(receipt.merchant) 已存在同日同金额记录或 OCR 文本高度相似，账本未重复写入。"
+            let summary = localizedFormat("receipt_confirm.duplicate_format", fallback: "%@ 可能已入账，未重复保存。", receipt.merchant)
             lastImportSummary = summary
             recordDebugEvent(
                 stage: .duplicateSkipped,
@@ -3129,10 +3122,14 @@ final class LedgerStore: ObservableObject {
     }
 
     private func hasDuplicate(_ receipt: ImportedReceipt, rawText: String = "") -> Bool {
-        // 原有策略：60s 窗口 + 同商户同金额
-        let windowMatch = transactions.contains {
+        let target = targetLedgerIDForNewTransactions
+        let ledgerCurrency = ledgerCurrencyCode(for: target)
+        let candidates = ImportDuplicateDetector.candidates(
+            transactions, ledgerID: target, currencyCode: receipt.currencyCode ?? ledgerCurrency, ledgerCurrency: ledgerCurrency
+        )
+        let windowMatch = candidates.contains {
             $0.merchant == receipt.merchant &&
-            abs($0.amount - receipt.amount) < 0.01 &&
+            abs(($0.originalAmount ?? $0.amount) - receipt.amount) < 0.005 &&
             abs($0.occurredAt.timeIntervalSince(receipt.occurredAt)) < 60
         }
         if windowMatch { return true }
@@ -3143,7 +3140,7 @@ final class LedgerStore: ObservableObject {
         if ImportDuplicateDetector.hasOCRTextDuplicate(
             rawText: rawText,
             debugRecords: debugRecords,
-            activeTransactionIDs: Set(transactions.map(\.id)),
+            activeTransactionIDs: Set(candidates.map(\.id)),
             parsedAmount: receipt.amount,
             threshold: 0.8
         ) {
@@ -3774,6 +3771,7 @@ final class LedgerStore: ObservableObject {
     private func saveDefaultWriteLedger() {
         UserDefaults.standard.set(defaultWriteLedgerID, forKey: Self.defaultWriteLedgerIDKey)
         Self.appGroupDefaults?.set(defaultWriteLedgerID, forKey: Self.defaultWriteLedgerIDKey)
+        Self.appGroupDefaults?.set(ExpenseCurrencyPreference.currentCode, forKey: "sharedExpenseCurrencyCode")
     }
 
     private func normalizedMerchantKey(_ merchant: String) -> String {

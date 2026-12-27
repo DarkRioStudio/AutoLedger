@@ -1,19 +1,29 @@
 import Foundation
 
 public enum ImportDuplicateDetector {
+    /// Only compare entries in the destination ledger and in the original receipt currency.
+    public static func candidates(
+        _ transactions: [Transaction], ledgerID: String, currencyCode: String, ledgerCurrency: String
+    ) -> [Transaction] {
+        transactions.filter {
+            $0.resolvedLedgerID() == ledgerID &&
+            ($0.originalCurrencyCode ?? $0.ledgerCurrencyCode ?? ledgerCurrency) == currencyCode
+        }
+    }
+
     public static func hasOCRTextDuplicate(
         rawText: String,
         debugRecords: [ImportDebugRecord],
         activeTransactionIDs: Set<UUID>,
         imageSource: ImageSource? = nil,
         parsedAmount: Double? = nil,
-        amountTolerance: Double = 0.01,
+        amountTolerance: Double = 0.005,
         threshold: Double = 0.8,
         limit: Int = 30
     ) -> Bool {
         guard !rawText.isEmpty else { return false }
 
-        let recentTexts = debugRecords
+        let recent = debugRecords
             .filter { record in
                 guard record.stage == .persisted,
                       let transactionID = record.transactionID,
@@ -33,10 +43,16 @@ public enum ImportDuplicateDetector {
                     tolerance: amountTolerance
                 )
             }
-            .map(\.rawText)
 
-        return recentTexts.contains {
-            !$0.isEmpty && TextSimilarity.jaccard(rawText, $0) > threshold
+        return recent.contains { record in
+            let previous = record.rawText
+            guard !previous.isEmpty, TextSimilarity.jaccard(rawText, previous) > threshold else { return false }
+            // Repeated purchases often differ only by a digit in the payment time.
+            // The debug event's creation date is the import date, not the payment date.
+            guard previous != rawText, record.imageSource != .voiceIntent,
+                  let currentTime = AppFormatters.singlePaymentTime(in: rawText),
+                  let previousTime = AppFormatters.singlePaymentTime(in: previous) else { return true }
+            return abs(currentTime.timeIntervalSince(previousTime)) < 60
         }
     }
 

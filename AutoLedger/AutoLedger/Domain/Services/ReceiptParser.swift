@@ -984,6 +984,7 @@ public struct ReceiptParser: Sendable {
     }
 
     private func extractDate(from text: String) -> Date? {
+        if let paymentTime = AppFormatters.singlePaymentTime(in: text) { return paymentTime }
         let lines = text.components(separatedBy: .newlines)
         let patterns = [
             #"(20[0-9]{2}[年/-][0-9]{1,2}[月/-][0-9]{1,2}[日]?\s+[0-9]{1,2}:[0-9]{2}(?::[0-9]{2})?)"#,

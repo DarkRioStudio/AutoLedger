@@ -134,6 +134,17 @@ private struct AutoLedgerRootView: View {
         ].joined(separator: "|")
     }
 
+    private var pendingReceiptReviewBinding: Binding<ReceiptImportReviewDraft?> {
+        Binding(
+            get: { store.pendingReceiptReview },
+            set: { newValue in
+                if newValue == nil {
+                    store.clearPendingReceiptReview()
+                }
+            }
+        )
+    }
+
     var body: some View {
         sizedRootContent
             .environmentObject(store)
@@ -291,6 +302,11 @@ private struct AutoLedgerRootView: View {
                 guard !PerformanceFixtureConfiguration.isEnabled else { return }
                 consumeNotificationDeepLinkHandoffIfNeeded()
             }
+            .sheet(item: pendingReceiptReviewBinding) { draft in
+                ReceiptImportConfirmView(draft: draft)
+                    .id(draft.id)
+                    .environmentObject(store)
+            }
             .sheet(item: $pendingStructuredJSONHandoff) { handoff in
                 StructuredLedgerJSONConfirmView(handoff: handoff)
                     .environmentObject(store)
@@ -393,8 +409,7 @@ private struct AutoLedgerRootView: View {
         consumeNotificationDeepLinkHandoffIfNeeded()
         consumeClipboardImportIntentHandoffIfNeeded()
 
-        if UserDefaults.standard.bool(forKey: "subscriptionReminder") {
-            NotificationService.shared.requestPermissionIfNeeded()
+        if UserDefaults.standard.bool(forKey: "subscriptionReminder"), store.subscriptions.contains(where: { $0.status.isActive }) {
             NotificationService.shared.scheduleUpcomingChargeReminders(for: store.subscriptions)
         }
     }
