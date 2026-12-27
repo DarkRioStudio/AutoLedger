@@ -2,6 +2,44 @@ import XCTest
 @testable import AutoLedgerCore
 
 final class ReceiptAmountReviewPolicyTests: XCTestCase {
+    func testSameAmountOnDifferentVisitsSurvivesOCRSimilarity() {
+        let text = "支付成功\n¥26.80\n商户：云杉茶室\n交易时间2026/12/22 11:20\n模拟示例"
+        let english = "Payment successful\nUSD 16.80\nMerchant: Juniper Cafe\n2026/12/22 11:20\nFictional sample"
+        for (original, later) in [
+            (text, text.replacingOccurrences(of: "/22", with: "/23")),
+            (text, text.replacingOccurrences(of: "11:20", with: "11:50")),
+            (text.replacingOccurrences(of: "22 11", with: "2211"),
+             text.replacingOccurrences(of: "22 11", with: "2311")),
+            (english, english.replacingOccurrences(of: "/22", with: "/23"))
+        ] {
+            XCTAssertGreaterThan(TextSimilarity.jaccard(original, later), 0.8)
+            XCTAssertFalse(isOCRDuplicate(later, previous: original))
+            XCTAssertTrue(isOCRDuplicate(later, previous: later))
+        }
+    }
+
+    func testUncertainTimestampsDoNotBypassDuplicateProtection() {
+        let text = "支付成功\n¥26.80\n商户：云杉茶室\n交易时间：2026/12/22 11:20:10\n模拟示例"
+        let later = text.replacingOccurrences(of: "/22", with: "/23")
+        XCTAssertTrue(isOCRDuplicate(text, previous: text + "。"))
+        XCTAssertTrue(isOCRDuplicate(text, previous: text.replacingOccurrences(of: ":10", with: ":45")))
+        XCTAssertTrue(isOCRDuplicate(text, previous: text.replacingOccurrences(of: "/22", with: "/32")))
+        XCTAssertTrue(isOCRDuplicate(text, previous: text.replacingOccurrences(of: "11:20:10", with: "")))
+        XCTAssertTrue(isOCRDuplicate(later + "\n2026/12/24 11:20", previous: text + "\n2026/12/24 11:20"))
+        XCTAssertTrue(isOCRDuplicate(later, previous: text, source: .voiceIntent))
+        XCTAssertTrue(isOCRDuplicate(later.replacingOccurrences(of: "交易时间", with: "活动截止"),
+                                     previous: text.replacingOccurrences(of: "交易时间", with: "活动截止")))
+    }
+
+    private func isOCRDuplicate(_ text: String, previous: String, source: ImageSource = .shortcutIntent) -> Bool {
+        let id = UUID()
+        let record = ImportDebugRecord(stage: .persisted, source: .manual, imageSource: source,
+                                       rawText: previous, summary: "", transactionID: id)
+        return ImportDuplicateDetector.hasOCRTextDuplicate(
+            rawText: text, debugRecords: [record], activeTransactionIDs: [id], imageSource: source
+        )
+    }
+
     func testClearChinesePaymentStaysAutomatic() {
         XCTAssertFalse(requiresReview(
             amount: 18.60,

@@ -204,6 +204,18 @@ public enum AppFormatters: Sendable {
         return "\(code) \(value)"
     }
 
+    /// Only use a single, complete transaction timestamp. Ignore unrelated dates
+    /// such as coupon deadlines and allow Vision to drop the space before HH:mm.
+    public static func singlePaymentTime(in text: String) -> Date? {
+        let pattern = #"(?im)^\h*(?:(?:交易时间|支付时间|付款时间|时间|payment time|transaction time|paid at)\h*[:：]?\h*)?(20\d{2}[-/年]\d{2}[-/月]\d{2})日?\h*(\d{2}:\d{2}(?::\d{2})?)\h*$"#
+        guard let expression = try? NSRegularExpression(pattern: pattern) else { return nil }
+        let matches = expression.matches(in: text, range: NSRange(text.startIndex..<text.endIndex, in: text))
+        guard matches.count == 1, let match = matches.first,
+              let day = Range(match.range(at: 1), in: text),
+              let time = Range(match.range(at: 2), in: text) else { return nil }
+        return parseFlexibleDate("\(text[day]) \(text[time])")
+    }
+
     public static func parseFlexibleDate(
         _ rawValue: String,
         locale: Locale = .autoupdatingCurrent

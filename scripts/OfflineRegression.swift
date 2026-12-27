@@ -86,6 +86,7 @@ struct OfflineRegression {
         verifyLedgerAmountInputParsing(reporter: reporter)
         verifyPaymentAmountExtraction(reporter: reporter)
         verifyReceiptCurrencyDetection(reporter: reporter)
+        verifyReceiptPaymentTime(reporter: reporter)
         verifyGlobalFormattingContract(reporter: reporter)
         verifyMerchantExtraction(reporter: reporter)
         verifyCategoryResolution(reporter: reporter)
@@ -622,6 +623,17 @@ struct OfflineRegression {
             source: .manual
         )
         reporter.check(receipt?.currencyCode == "USD", "ReceiptParser attaches detected currency to imported receipt")
+    }
+
+    private static func verifyReceiptPaymentTime(reporter: RegressionReporter) {
+        let parser = ReceiptParser()
+        for printed in ["2026/12/2211:20", "2026年12月22日11:20", "2026-12-22 11:20"] {
+            let receipt = parser.parse(text: "支付成功\n¥26.80\n商户：云杉茶室\n交易时间\(printed)", source: .manual)
+            reporter.check(
+                receipt?.occurredAt == AppFormatters.parseFlexibleDate("2026/12/22 11:20"),
+                "ReceiptParser preserves the payment time for \(printed)"
+            )
+        }
     }
 
     private static func verifyGlobalFormattingContract(reporter: RegressionReporter) {
@@ -7434,6 +7446,28 @@ struct OfflineRegression {
         """
         await ledger.importAndApproveForRegression(similarText, preferredSource: .alipay)
         reporter.check(ledger.transactions.count == initialCount + 3, "LedgerStore skips OCR-similar duplicate (Jaccard > 0.8)")
+
+        do {
+            let dailyStore = try SQLiteTransactionStore(baseDirectoryURL: rootURL, filename: "daily-coffee.sqlite3")
+            let dailyLedger = LedgerStore(transactionStore: dailyStore)
+            let tomorrow = rawText.replacingOccurrences(of: "03/27", with: "03/28")
+            await dailyLedger.importAndApproveForRegression(rawText, preferredSource: .alipay)
+            let reopened = LedgerStore(transactionStore: dailyStore)
+            await reopened.importAndApproveForRegression(tomorrow, preferredSource: .alipay)
+            let visits = try dailyStore.loadTransactions()
+            reporter.check(
+                visits.count == 2 &&
+                visits.allSatisfy { abs($0.amount - 12.50) < 0.005 } &&
+                Set(visits.map { Calendar.current.startOfDay(for: $0.occurredAt) }).count == 2,
+                "Daily purchases at the same cafe survive a ledger reload"
+            )
+            await reopened.importAndApproveForRegression(tomorrow, preferredSource: .alipay)
+            let afterRepeat = try dailyStore.loadTransactions()
+            reporter.check(
+                Set(afterRepeat.map(\.id)) == Set(visits.map(\.id)),
+                "Re-importing the second day's receipt does not add a third purchase"
+            )
+        }
 
         do {
             let legacyStore = try SQLiteTransactionStore(baseDirectoryURL: rootURL, filename: "legacy-debug.sqlite3")
