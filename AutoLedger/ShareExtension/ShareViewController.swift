@@ -210,14 +210,15 @@ class ShareViewController: UIViewController {
         statusStack.isHidden = true
         let preview = UIImageView(image: image)
         preview.contentMode = .scaleAspectFit
-        preview.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
+        preview.setContentCompressionResistancePriority(.fittingSizeLevel, for: .vertical)
         preview.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         let message = UILabel()
         message.numberOfLines = 0
         message.font = .preferredFont(forTextStyle: .headline)
+        message.adjustsFontForContentSizeCategory = true
         message.textAlignment = .center
         message.text = String(format: String(localized: "share.review_format"), receipt.merchant, code, receipt.amount)
-        let cancel = UIButton(type: .system)
+        let cancel = UIButton(configuration: .plain())
         cancel.setTitle(String(localized: "share.cancel"), for: .normal)
         cancel.addAction(UIAction { [weak self] _ in
             self?.extensionContext?.completeRequest(returningItems: nil)
@@ -228,16 +229,34 @@ class ShareViewController: UIViewController {
         review.axis = .vertical
         review.spacing = 12
         review.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(review)
+        // Keep the receipt visible at accessibility sizes. Scroll the whole review
+        // when the amount and actions no longer fit below the image.
+        let scroll = UIScrollView()
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(scroll)
+        scroll.addSubview(review)
         let area = view.safeAreaLayoutGuide
+        let content = scroll.contentLayoutGuide
+        let frame = scroll.frameLayoutGuide
+        let fit = review.heightAnchor.constraint(equalTo: frame.heightAnchor, constant: -32)
+        fit.priority = .defaultLow
         NSLayoutConstraint.activate([
-            review.topAnchor.constraint(equalTo: area.topAnchor, constant: 16),
-            review.leadingAnchor.constraint(equalTo: area.leadingAnchor, constant: 20),
-            review.trailingAnchor.constraint(equalTo: area.trailingAnchor, constant: -20),
-            review.bottomAnchor.constraint(equalTo: area.bottomAnchor, constant: -16)
+            scroll.topAnchor.constraint(equalTo: area.topAnchor),
+            scroll.leadingAnchor.constraint(equalTo: area.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: area.trailingAnchor),
+            scroll.bottomAnchor.constraint(equalTo: area.bottomAnchor),
+            review.topAnchor.constraint(equalTo: content.topAnchor, constant: 16),
+            review.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 20),
+            review.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -20),
+            review.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -16),
+            review.widthAnchor.constraint(equalTo: frame.widthAnchor, constant: -40),
+            fit,
+            preview.heightAnchor.constraint(greaterThanOrEqualTo: frame.heightAnchor, multiplier: 0.45),
+            confirm.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
+            cancel.heightAnchor.constraint(greaterThanOrEqualToConstant: 44)
         ])
-        confirm.addAction(UIAction { [weak self, weak review] _ in
-            review?.removeFromSuperview()
+        confirm.addAction(UIAction { [weak self, weak scroll] _ in
+            scroll?.removeFromSuperview()
             self?.statusStack.isHidden = false
             self?.saveReviewed(receipt, text: text, store: store, ledgerID: ledgerID, code: code)
         }, for: .touchUpInside)
